@@ -5,296 +5,1405 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Dolap Test" />
-  <title>Dolap Bulut Testi</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Dolabım" />
+  <meta name="theme-color" content="#f8f5f0" />
+  <title>Dolabım — Dijital Gardırop</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #f6f5f2;
-      --card: #ffffff;
-      --text: #1f1f1f;
-      --muted: #666666;
-      --border: #e2dfd9;
-      --accent: #2c5e4f;
+      --bg: #f8f5f0;
+      --surface: #ffffff;
+      --surface-soft: #f2ede5;
+      --text: #231f1b;
+      --muted: #756c63;
+      --border: #e5ddd1;
+      --accent: #2f5d50;
+      --accent-soft: #e6efec;
+      --accent-hover: #254a40;
+      --warm: #b96d51;
+      --warm-soft: #f8ebe6;
       --danger: #b42318;
+      --danger-soft: #fdecea;
+      --shadow: 0 8px 24px rgba(35, 31, 27, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
     }
 
     * { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
-      padding: calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 0;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
-    }
-
-    main {
-      max-width: 520px;
-      margin: 0 auto;
-      display: grid;
-      gap: 14px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 1.35rem;
-    }
-
-    h2 {
-      margin: 0 0 10px;
-      font-size: 1.05rem;
-    }
-
-    .subtitle {
-      margin: 4px 0 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      line-height: 1.4;
     }
 
     .hidden { display: none !important; }
 
-    label {
+    /* Auth Screen */
+    .auth-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(20px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-mark {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.75rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      margin: 6px 0 22px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* App Layout */
+    .app-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: calc(12px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 2px 16px;
+    }
+
+    .topbar-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.5rem;
+      margin: 0;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+    }
+
+    .topbar-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:active { transform: scale(0.95); }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(35, 31, 27, 0.03);
+    }
+
+    .stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .section-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    /* Form Controls */
+    label.field-label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin: 0 0 6px;
+      color: var(--text);
     }
 
     input[type="email"],
     input[type="password"],
     input[type="text"],
-    input[type="file"] {
+    select,
+    textarea {
       width: 100%;
-      padding: 11px 12px;
-      margin-bottom: 12px;
+      padding: 11px 13px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
-      background: #fafafa;
+      border-radius: var(--radius-md);
+      background: #fcfaf7;
       color: var(--text);
+      font-size: 16px; /* Prevents iOS Safari auto-zoom */
+      font-family: inherit;
+      outline: none;
     }
 
-    button {
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .field-group { margin-bottom: 14px; }
+
+    /* Buttons */
+    .btn {
       border: none;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 16px;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 0.96rem;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
       background: var(--accent);
       color: #ffffff;
     }
 
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+    .btn-primary:hover { background: var(--accent-hover); }
 
-    button.secondary {
-      background: #eceae4;
+    .btn-secondary {
+      background: var(--surface-soft);
       color: var(--text);
     }
 
-    button.danger {
+    .btn-warm {
+      background: var(--warm-soft);
+      color: var(--warm);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-danger-solid {
       background: var(--danger);
       color: #ffffff;
-      padding: 7px 12px;
-      font-size: 0.85rem;
     }
 
-    .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      border-radius: 10px;
     }
 
-    .btn-group {
+    .btn-row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .user-badge {
-      font-size: 0.85rem;
-      color: var(--muted);
-      word-break: break-all;
-    }
-
-    .items-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .item-card {
-      display: grid;
-      grid-template-columns: 76px 1fr auto;
-      gap: 12px;
+    /* Filter Chips */
+    .chip-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
       align-items: center;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
-      background: #fcfcfb;
     }
 
-    .item-thumb {
-      width: 76px;
-      height: 76px;
-      border-radius: 8px;
+    .chip-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .chip-scroll::-webkit-scrollbar { display: none; }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .chip-soft.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    /* Outfit Generator View */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .filter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .filter-field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 5px;
+    }
+
+    .filter-field select {
+      padding: 8px 10px;
+      font-size: 16px;
+      border-radius: 10px;
+    }
+
+    .toggle-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text);
+      background: var(--surface-soft);
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-pill input {
+      accent-color: var(--accent);
+      margin: 0;
+      width: 15px;
+      height: 15px;
+    }
+
+    .outfit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .outfit-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .slot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .slot-card.locked {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .slot-media {
+      aspect-ratio: 4 / 5;
+      background: var(--surface-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slot-media img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      background: #ebe8e1;
       display: block;
     }
 
-    .item-thumb-placeholder {
-      width: 76px;
-      height: 76px;
+    .slot-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(35, 31, 27, 0.08);
+      backdrop-filter: blur(4px);
+    }
+
+    .slot-body {
+      padding: 9px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .slot-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slot-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .slot-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .mini-action {
+      border: 1px solid var(--border);
+      background: #fcfaf7;
+      color: var(--text);
       border-radius: 8px;
-      background: #ebe8e1;
+      padding: 6px 4px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mini-action.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .style-note {
+      background: var(--accent-soft);
+      color: #204238;
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      border: 1px solid rgba(47, 93, 80, 0.14);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 18px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 1.2rem;
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+    }
+
+    /* Wardrobe Grid */
+    .wardrobe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 580px) {
+      .wardrobe-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 0;
+      font-family: inherit;
+      color: inherit;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .item-card:active { transform: scale(0.98); }
+    .item-card.dirty { opacity: 0.68; }
+
+    .item-media {
+      aspect-ratio: 4 / 5;
+      background: var(--surface-soft);
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .item-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pill-overlay {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(35, 31, 27, 0.72);
+      color: #ffffff;
+    }
+
+    .pill-overlay.laundry {
+      left: 7px;
+      right: auto;
+      background: var(--warm);
+    }
+
+    .item-info {
+      padding: 9px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .item-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .color-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(35, 31, 27, 0.22);
+      flex-shrink: 0;
+    }
+
+    /* Color Swatch Picker */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    @media (min-width: 520px) {
+      .swatch-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    .swatch-btn {
+      border: 1px solid var(--border);
+      background: #fcfaf7;
+      border-radius: 10px;
+      padding: 7px 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.77rem;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    .swatch-circle {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(35, 31, 27, 0.22);
+      flex-shrink: 0;
+    }
+
+    /* Photo Dropzone */
+    .photo-picker {
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      background: #fcfaf7;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: center;
+      position: relative;
+      min-height: 170px;
+      overflow: hidden;
+    }
+
+    .photo-picker img.preview-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .photo-picker input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .compress-badge {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* History Cards */
+    .log-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .log-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .log-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .log-date {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .log-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .log-thumb {
+      width: 68px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .log-thumb img, .log-thumb-empty {
+      width: 68px;
+      height: 82px;
+      border-radius: 9px;
+      object-fit: cover;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--muted);
       text-align: center;
       padding: 4px;
     }
 
-    .item-title {
-      font-weight: 600;
-      font-size: 0.95rem;
-      word-break: break-word;
-    }
-
-    .item-meta {
-      font-size: 0.75rem;
+    .log-thumb span {
+      font-size: 0.7rem;
       color: var(--muted);
-      margin-top: 2px;
-      word-break: break-word;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    pre#log {
-      margin: 8px 0 0;
-      padding: 10px;
-      background: #171717;
-      color: #d6f5d6;
-      border-radius: 10px;
-      font-size: 0.76rem;
-      line-height: 1.4;
-      max-height: 220px;
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+
+    .bottom-nav-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 31, 27, 0.45);
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
       overflow-y: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      margin: 0;
+    }
+
+    /* Stat Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.3rem;
+      color: var(--text);
+    }
+
+    .stat-lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: #231f1b;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 500;
+      z-index: 80;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+    }
+
+    .toast.error { background: var(--danger); }
+    .toast.success { background: var(--accent); }
+
+    /* Sub-tabs */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(35, 31, 27, 0.08);
+    }
+
+    .placeholder-box {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .muted-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0;
     }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Dolap Bulut Testi</h1>
-      <p class="subtitle">iPhone Safari + GitHub Pages + Supabase doğrulama sayfası</p>
+  <!-- Auth View -->
+  <div id="authView" class="auth-shell">
+    <div class="auth-card">
+      <h1 class="brand-mark">Dolabım</h1>
+      <p class="brand-sub">Kişisel dijital gardırop ve günlük kombin asistanı</p>
+      <form id="loginForm">
+        <div class="field-group">
+          <label class="field-label" for="loginEmail">E-posta</label>
+          <input id="loginEmail" type="email" autocomplete="email" placeholder="ornek@eposta.com" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="loginPassword">Şifre</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Şifren" required />
+        </div>
+        <button id="loginBtn" type="submit" class="btn btn-primary" style="width: 100%;">Giriş Yap</button>
+        <p id="loginError" class="muted-note" style="color: var(--danger); margin-top: 10px;"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App View -->
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <div>
+        <h1 class="topbar-title">Dolabım</h1>
+        <div id="headerStats" class="topbar-meta">Yükleniyor…</div>
+      </div>
+      <button id="openSettingsBtn" type="button" class="icon-btn" aria-label="Ayarlar ve yedek" title="Ayarlar ve yedek">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
     </header>
 
-    <!-- Login Card -->
-    <section id="authCard" class="card">
-      <h2>1. Giriş Yap</h2>
-      <form id="loginForm">
-        <label for="emailInput">E-posta</label>
-        <input id="emailInput" type="email" autocomplete="email" placeholder="ornek@eposta.com" required />
+    <!-- Tab: Outfit Generator -->
+    <section id="tabKombin" class="stack">
+      <div class="card">
+        <div class="filter-grid">
+          <div class="filter-field">
+            <label for="genSeason">Mevsim</label>
+            <select id="genSeason">
+              <option value="kis">Kış</option>
+              <option value="sonbahar">Sonbahar</option>
+              <option value="ilkbahar">İlkbahar</option>
+              <option value="yaz">Yaz</option>
+              <option value="tumu">Farketmez</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="genOccasion">Ortam</label>
+            <select id="genOccasion">
+              <option value="tumu">Hepsi</option>
+              <option value="ofis">Ofis</option>
+              <option value="gunluk">Günlük</option>
+              <option value="ozel">Özel</option>
+              <option value="ev_spor">Ev / Spor</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="genTemp">Hava</label>
+            <select id="genTemp">
+              <option value="soguk">Soğuk</option>
+              <option value="ilik">Ilık</option>
+              <option value="sicak">Sıcak</option>
+            </select>
+          </div>
+        </div>
 
-        <label for="passwordInput">Şifre</label>
-        <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Şifren" required />
+        <div class="toggle-row">
+          <div class="chip-row" id="modeChips">
+            <button type="button" class="chip chip-soft active" data-mode="ust_alt">Üst + Alt</button>
+            <button type="button" class="chip chip-soft" data-mode="elbise">Elbise</button>
+            <button type="button" class="chip chip-soft" data-mode="oto">Otomatik</button>
+          </div>
+          <label class="toggle-pill">
+            <input id="includeOuterToggle" type="checkbox" checked />
+            Dış giyim
+          </label>
+          <label class="toggle-pill">
+            <input id="includeAccToggle" type="checkbox" checked />
+            Aksesuar
+          </label>
+        </div>
+      </div>
 
-        <button id="loginBtn" type="submit" style="width: 100%;">Giriş Yap</button>
+      <div id="outfitContainer" class="stack"></div>
+
+      <div id="outfitActions" class="card hidden">
+        <div id="styleNoteBox" class="style-note" style="margin-bottom: 12px;"></div>
+        <div class="btn-row">
+          <button id="shuffleBtn" type="button" class="btn btn-primary" style="flex: 1.2;">Yeni Kombin</button>
+          <button id="wearBtn" type="button" class="btn btn-warm" style="flex: 1;">Bugün Giydim</button>
+          <button id="saveFavBtn" type="button" class="btn btn-secondary">Favori</button>
+        </div>
+        <div id="unlockAllRow" class="hidden" style="margin-top: 10px;">
+          <button id="unlockAllBtn" type="button" class="btn btn-secondary btn-sm" style="width: 100%;">Tüm kilitleri kaldır</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Wardrobe Gallery -->
+    <section id="tabDolap" class="stack hidden">
+      <div class="card stack" style="gap: 10px;">
+        <input id="searchInput" type="text" placeholder="Parça ara (örn. kazak, jean, bot)…" />
+        <div id="categoryFilterRow" class="chip-scroll"></div>
+        <div class="btn-row" style="justify-content: space-between; align-items: center;">
+          <select id="wardrobeSeasonFilter" style="width: auto; min-width: 132px; padding: 7px 10px; font-size: 16px;">
+            <option value="tumu">Tüm mevsimler</option>
+            <option value="kis">Kış</option>
+            <option value="sonbahar">Sonbahar</option>
+            <option value="ilkbahar">İlkbahar</option>
+            <option value="yaz">Yaz</option>
+          </select>
+          <label class="toggle-pill">
+            <input id="onlyCleanFilter" type="checkbox" />
+            Sadece temizler
+          </label>
+        </div>
+      </div>
+
+      <div id="wardrobeCount" class="muted-note" style="padding: 0 2px;"></div>
+      <div id="wardrobeGrid" class="wardrobe-grid"></div>
+    </section>
+
+    <!-- Tab: Add New Item -->
+    <section id="tabEkle" class="stack hidden">
+      <form id="addItemForm" class="card stack">
+        <div>
+          <p class="section-label">1. Fotoğraf</p>
+          <div class="photo-picker" id="addPhotoZone">
+            <img id="addPhotoPreview" class="preview-img hidden" alt="Seçilen kıyafet önizlemesi" />
+            <div id="addPhotoPlaceholder">
+              <div style="font-weight: 600; margin-bottom: 4px;">Fotoğraf seç veya çek</div>
+              <div class="muted-note">Düz zemin veya askıda çekersen kombin daha şık görünür</div>
+            </div>
+            <input id="addPhotoInput" type="file" accept="image/*" required />
+          </div>
+          <div id="addCompressInfo" class="compress-badge"></div>
+        </div>
+
+        <div>
+          <label class="field-label" for="addName">2. Parça adı</label>
+          <input id="addName" type="text" placeholder="Örn: Krem boğazlı kazak" maxlength="80" required />
+        </div>
+
+        <div>
+          <p class="section-label">3. Kategori</p>
+          <div id="addCategoryChips" class="chip-row"></div>
+        </div>
+
+        <div>
+          <p class="section-label">4. Baskın renk</p>
+          <div id="addColorSwatches" class="swatch-grid"></div>
+        </div>
+
+        <div>
+          <p class="section-label">5. Kalınlık</p>
+          <div id="addWarmthChips" class="chip-row"></div>
+        </div>
+
+        <div>
+          <p class="section-label">6. Mevsim (birden fazla seçebilirsin)</p>
+          <div id="addSeasonChips" class="chip-row"></div>
+        </div>
+
+        <div>
+          <p class="section-label">7. Ortam (birden fazla seçebilirsin)</p>
+          <div id="addOccasionChips" class="chip-row"></div>
+        </div>
+
+        <button id="addSubmitBtn" type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">Dolaba Kaydet</button>
       </form>
     </section>
 
-    <!-- Authenticated App Card -->
-    <section id="appCard" class="card hidden">
-      <div class="row" style="margin-bottom: 14px;">
-        <span id="userEmail" class="user-badge"></span>
-        <button id="logoutBtn" type="button" class="secondary" style="padding: 7px 12px; font-size: 0.85rem;">Çıkış Yap</button>
+    <!-- Tab: History & Favorites -->
+    <section id="tabGecmis" class="stack hidden">
+      <div class="segmented">
+        <button id="subTabWorn" type="button" class="seg-btn active">Giydiklerim</button>
+        <button id="subTabFav" type="button" class="seg-btn">Favoriler</button>
       </div>
+      <div id="historyList" class="stack"></div>
+    </section>
+  </div>
 
-      <h2>2. Fotoğraf Yükle ve Kaydet</h2>
-      <form id="uploadForm">
-        <label for="titleInput">Parça adı</label>
-        <input id="titleInput" type="text" placeholder="Örn: Bej triko kazak" maxlength="80" />
+  <!-- Bottom Navigation -->
+  <nav id="bottomNav" class="bottom-nav hidden" aria-label="Ana menü">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn active" data-tab="kombin">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"></path>
+        </svg>
+        <span>Kombin</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="dolap">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+          <line x1="12" y1="3" x2="12" y2="21"></line>
+          <line x1="9" y1="11" x2="9" y2="13"></line>
+          <line x1="15" y1="11" x2="15" y2="13"></line>
+        </svg>
+        <span>Dolabım</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="ekle">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <line x1="12" y1="8" x2="12" y2="16"></line>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <span>Ekle</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="gecmis">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15 15"></polyline>
+        </svg>
+        <span>Geçmiş</span>
+      </button>
+    </div>
+  </nav>
 
-        <label for="photoInput">Fotoğraf (kamera veya galeri)</label>
-        <input id="photoInput" type="file" accept="image/*" required />
+  <!-- Edit Item Modal -->
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="editModalTitle" class="modal-title">Parçayı Düzenle</h2>
+        <button id="closeEditModal" type="button" class="icon-btn" aria-label="Kapat">✕</button>
+      </div>
+      <form id="editItemForm" class="stack">
+        <div class="photo-picker" style="min-height: 150px;">
+          <img id="editPhotoPreview" class="preview-img" alt="Parça görseli" />
+          <div class="muted-note" style="font-size: 0.78rem;">Fotoğrafı değiştirmek için dokun</div>
+          <input id="editPhotoInput" type="file" accept="image/*" />
+        </div>
 
-        <div class="btn-group">
-          <button id="saveBtn" type="submit" style="flex: 1;">Sıkıştır ve Kaydet</button>
-          <button id="refreshBtn" type="button" class="secondary">Yenile</button>
+        <button id="buildWithItemBtn" type="button" class="btn btn-warm" style="width: 100%;">Bu parçayla kombin yap</button>
+
+        <div>
+          <label class="field-label" for="editName">Parça adı</label>
+          <input id="editName" type="text" maxlength="80" required />
+        </div>
+
+        <div class="btn-row" style="align-items: center; justify-content: space-between; background: var(--surface-soft); padding: 10px 12px; border-radius: 12px;">
+          <div>
+            <div style="font-size: 0.88rem; font-weight: 600;">Durum</div>
+            <div id="editWearMeta" class="muted-note" style="font-size: 0.76rem;"></div>
+          </div>
+          <label class="toggle-pill" style="background: var(--surface);">
+            <input id="editIsClean" type="checkbox" />
+            Temiz (kullanıma hazır)
+          </label>
+        </div>
+
+        <div>
+          <p class="section-label">Kategori</p>
+          <div id="editCategoryChips" class="chip-row"></div>
+        </div>
+
+        <div>
+          <p class="section-label">Renk</p>
+          <div id="editColorSwatches" class="swatch-grid"></div>
+        </div>
+
+        <div>
+          <p class="section-label">Kalınlık</p>
+          <div id="editWarmthChips" class="chip-row"></div>
+        </div>
+
+        <div>
+          <p class="section-label">Mevsim</p>
+          <div id="editSeasonChips" class="chip-row"></div>
+        </div>
+
+        <div>
+          <p class="section-label">Ortam</p>
+          <div id="editOccasionChips" class="chip-row"></div>
+        </div>
+
+        <div class="btn-row">
+          <button id="editSaveBtn" type="submit" class="btn btn-primary" style="flex: 1;">Değişiklikleri Kaydet</button>
+          <button id="editDeleteBtn" type="button" class="btn btn-danger">Sil</button>
         </div>
       </form>
+    </div>
+  </div>
 
-      <h2 style="margin-top: 20px; margin-bottom: 4px;">3. Kayıtlı Test Parçaları</h2>
-      <div id="itemsList" class="items-list"></div>
-    </section>
-
-    <!-- On-Screen Debug Log -->
-    <section class="card">
-      <div class="row">
-        <h2 style="margin: 0;">Canlı Test Günlüğü</h2>
-        <button id="clearLogBtn" type="button" class="secondary" style="padding: 6px 10px; font-size: 0.8rem;">Temizle</button>
+  <!-- Save Favorite Modal -->
+  <div id="favModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="favModalTitle" class="modal-title">Favorilere Kaydet</h2>
+        <button id="closeFavModal" type="button" class="icon-btn" aria-label="Kapat">✕</button>
       </div>
-      <pre id="log"></pre>
-    </section>
-  </main>
+      <form id="favForm" class="stack">
+        <div>
+          <label class="field-label" for="favTitleInput">Kombin adı (isteğe bağlı)</label>
+          <input id="favTitleInput" type="text" maxlength="60" placeholder="Örn: Salı ofis kombini" />
+        </div>
+        <div class="btn-row">
+          <button id="favSubmitBtn" type="submit" class="btn btn-primary" style="flex: 1;">Kaydet</button>
+          <button id="cancelFavBtn" type="button" class="btn btn-secondary">Vazgeç</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-sheet stack">
+      <div class="modal-header" style="margin-bottom: 4px;">
+        <h2 id="settingsModalTitle" class="modal-title">Ayarlar & Yedek</h2>
+        <button id="closeSettingsModal" type="button" class="icon-btn" aria-label="Kapat">✕</button>
+      </div>
+
+      <div id="settingsUserEmail" class="muted-note" style="word-break: break-all;"></div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div id="statTotal" class="stat-val">0</div>
+          <div class="stat-lbl">Parça</div>
+        </div>
+        <div class="stat-box">
+          <div id="statClean" class="stat-val">0</div>
+          <div class="stat-lbl">Temiz</div>
+        </div>
+        <div class="stat-box">
+          <div id="statLogs" class="stat-val">0</div>
+          <div class="stat-lbl">Kombin</div>
+        </div>
+      </div>
+
+      <button id="syncBtn" type="button" class="btn btn-secondary" style="width: 100%;">Verileri Yenile</button>
+      <button id="exportJsonBtn" type="button" class="btn btn-primary" style="width: 100%;">Yedeği JSON Olarak İndir</button>
+      <p class="muted-note">Supabase ücretsiz planı otomatik yedek almadığı için ayda bir bu dosyayı indirip saklamak iyi bir alışkanlıktır.</p>
+      <hr style="border: none; border-top: 1px solid var(--border); margin: 4px 0;" />
+      <button id="logoutBtn" type="button" class="btn btn-danger" style="width: 100%;">Çıkış Yap</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script>
-    // Replace these two values with your Supabase Project URL and public anon/publishable key.
-    // Never put a service_role or secret key here.
-    const SUPABASE_URL = "https://dxfybhqrdruszyawrmzf.supabase.co/";
-    const SUPABASE_ANON_KEY = "sb_publishable_Uv8X_GMJds6xzEN1Q5Lvvg_s0WJ9uv9";
+    // Only paste your public anon / publishable key below. Never use service_role or secret keys here.
+    const SUPABASE_URL = "https://dxfybhqrdruszyawrmzf.supabase.co";
+    const SUPABASE_ANON_KEY = "BURAYA_ANON_VEYA_PUBLISHABLE_KEY";
 
     const BUCKET_NAME = "wardrobe-photos";
-    const TABLE_NAME = "wardrobe_test_items";
-    const MAX_IMAGE_DIM = 1000;
+    const ITEMS_TABLE = "wardrobe_items";
+    const LOGS_TABLE = "outfit_logs";
+    const MAX_IMAGE_DIM = 900;
+    const SIGNED_URL_TTL = 3600;
 
-    const authCard = document.getElementById("authCard");
-    const appCard = document.getElementById("appCard");
-    const loginForm = document.getElementById("loginForm");
-    const loginBtn = document.getElementById("loginBtn");
-    const emailInput = document.getElementById("emailInput");
-    const passwordInput = document.getElementById("passwordInput");
-    const userEmailEl = document.getElementById("userEmail");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const uploadForm = document.getElementById("uploadForm");
-    const titleInput = document.getElementById("titleInput");
-    const photoInput = document.getElementById("photoInput");
-    const saveBtn = document.getElementById("saveBtn");
-    const refreshBtn = document.getElementById("refreshBtn");
-    const itemsList = document.getElementById("itemsList");
-    const logEl = document.getElementById("log");
-    const clearLogBtn = document.getElementById("clearLogBtn");
+    const CATEGORIES = [
+      { key: "ust", label: "Üst Giyim", short: "Üst" },
+      { key: "alt", label: "Alt Giyim", short: "Alt" },
+      { key: "elbise", label: "Elbise", short: "Elbise" },
+      { key: "dis_giyim", label: "Dış Giyim", short: "Dış Giyim" },
+      { key: "ayakkabi", label: "Ayakkabı", short: "Ayakkabı" },
+      { key: "canta_aksesuar", label: "Çanta & Aksesuar", short: "Aksesuar" },
+    ];
 
+    const SEASONS = [
+      { key: "ilkbahar", label: "İlkbahar" },
+      { key: "yaz", label: "Yaz" },
+      { key: "sonbahar", label: "Sonbahar" },
+      { key: "kis", label: "Kış" },
+    ];
+
+    const OCCASIONS = [
+      { key: "ofis", label: "Ofis" },
+      { key: "gunluk", label: "Günlük" },
+      { key: "ozel", label: "Özel" },
+      { key: "ev_spor", label: "Ev / Spor" },
+    ];
+
+    const WARMTH_LEVELS = [
+      { key: 1, label: "İnce" },
+      { key: 2, label: "Orta" },
+      { key: 3, label: "Kalın" },
+    ];
+
+    const COLORS = [
+      { key: "siyah", label: "Siyah", css: "#1f1f1f", neutral: true },
+      { key: "beyaz", label: "Beyaz", css: "#faf9f6", neutral: true },
+      { key: "krem", label: "Krem", css: "#f0e7d5", neutral: true },
+      { key: "bej", label: "Bej", css: "#d5bc9b", neutral: true },
+      { key: "gri", label: "Gri", css: "#8e9297", neutral: true },
+      { key: "lacivert", label: "Lacivert", css: "#1f3154", neutral: true },
+      { key: "denim", label: "Denim", css: "#506f94", neutral: true },
+      { key: "kahverengi", label: "Kahve", css: "#6c4732", neutral: true },
+      { key: "mavi", label: "Mavi", css: "#4b86b8", neutral: false },
+      { key: "yesil", label: "Yeşil", css: "#3e6f52", neutral: false },
+      { key: "haki", label: "Haki", css: "#6e744c", neutral: false },
+      { key: "bordo", label: "Bordo", css: "#742937", neutral: false },
+      { key: "kirmizi", label: "Kırmızı", css: "#bf3131", neutral: false },
+      { key: "pembe", label: "Pembe", css: "#d98ea4", neutral: false },
+      { key: "sari", label: "Sarı", css: "#ddb54c", neutral: false },
+      { key: "mor", label: "Mor", css: "#6f5285", neutral: false },
+      { key: "turuncu", label: "Turuncu", css: "#d47a43", neutral: false },
+      { key: "desenli", label: "Desenli", css: "conic-gradient(#d5bc9b 0 25%, #2f5d50 25% 50%, #b96d51 50% 75%, #1f3154 75%)", neutral: false },
+    ];
+
+    const TONAL_PAIRS = new Set([
+      "bej|krem", "bej|kahverengi", "krem|kahverengi", "beyaz|krem",
+      "siyah|gri", "beyaz|gri", "lacivert|mavi", "denim|mavi",
+      "denim|lacivert", "haki|yesil", "bordo|pembe", "bej|haki",
+    ]);
+
+    const CLASSIC_PAIRS = new Set([
+      "bordo|krem", "bordo|bej", "bordo|siyah", "bordo|gri", "bordo|denim", "bordo|lacivert",
+      "yesil|bej", "yesil|krem", "yesil|kahverengi", "yesil|beyaz", "yesil|denim", "yesil|siyah",
+      "haki|krem", "haki|beyaz", "haki|siyah", "haki|kahverengi", "haki|denim",
+      "kirmizi|siyah", "kirmizi|beyaz", "kirmizi|denim", "kirmizi|lacivert", "kirmizi|bej",
+      "pembe|beyaz", "pembe|krem", "pembe|gri", "pembe|denim", "pembe|siyah", "pembe|kahverengi",
+      "sari|lacivert", "sari|denim", "sari|beyaz", "sari|siyah", "sari|gri", "sari|kahverengi",
+      "mor|krem", "mor|beyaz", "mor|siyah", "mor|gri", "mor|denim",
+      "turuncu|denim", "turuncu|lacivert", "turuncu|beyaz", "turuncu|krem", "turuncu|kahverengi", "turuncu|siyah",
+      "mavi|beyaz", "mavi|krem", "mavi|bej", "mavi|kahverengi", "mavi|gri", "mavi|siyah",
+    ]);
+
+    const CLASH_PAIRS = new Set([
+      "kirmizi|mor", "kirmizi|yesil", "kirmizi|pembe", "kirmizi|turuncu",
+      "turuncu|pembe", "turuncu|mor", "sari|pembe", "yesil|mor", "desenli|desenli",
+    ]);
+
+    const SLOT_ORDER = ["elbise", "ust", "alt", "dis_giyim", "ayakkabi", "canta_aksesuar"];
+
+    const CAT_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.key, c]));
+    const COLOR_MAP = Object.fromEntries(COLORS.map((c) => [c.key, c]));
+    const SEASON_MAP = Object.fromEntries(SEASONS.map((s) => [s.key, s]));
+    const OCCASION_MAP = Object.fromEntries(OCCASIONS.map((o) => [o.key, o]));
+    const WARMTH_MAP = Object.fromEntries(WARMTH_LEVELS.map((w) => [w.key, w]));
+
+    // App State
     let sb = null;
     let currentUser = null;
-    let lastLoadedUserId = null;
+    let loadedUserId = null;
+    let items = [];
+    let logs = [];
+    let signedUrlCache = new Map(); // path -> { url, expiresAt }
+    let activeTab = "kombin";
+    let historySubTab = "worn";
+    let wardrobeCategoryFilter = "tumu";
+    let outfitMode = "ust_alt"; // 'ust_alt' | 'elbise' | 'oto'
+    let lockedSlots = {}; // slotKey -> itemId
+    let currentOutfit = {
+      elbise: null,
+      ust: null,
+      alt: null,
+      dis_giyim: null,
+      ayakkabi: null,
+      canta_aksesuar: null,
+      styleNote: "",
+    };
 
-    function log(message) {
-      const time = new Date().toLocaleTimeString("tr-TR", { hour12: false });
-      logEl.textContent = `[${time}] ${message}\n` + logEl.textContent;
+    // Add form state
+    let addState = {
+      category: "ust",
+      color: "beyaz",
+      warmth: 2,
+      seasons: ["ilkbahar", "yaz", "sonbahar", "kis"],
+      occasions: ["gunluk"],
+      previewUrl: null,
+    };
+
+    // Edit modal state
+    let editState = {
+      itemId: null,
+      category: "ust",
+      color: "beyaz",
+      warmth: 2,
+      seasons: [],
+      occasions: [],
+      previewUrl: null,
+      deleteArmed: false,
+      deleteTimer: null,
+    };
+
+    let toastTimer = null;
+
+    // Helpers
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
     }
 
-    function formatBytes(bytes) {
-      if (bytes < 1024) return `${bytes} B`;
-      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    function showToast(message, type = "") {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.className = "toast" + (type ? " " + type : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2800);
     }
 
     function generateId() {
@@ -304,33 +1413,76 @@
       return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
     }
 
-    function loadImage(url) {
+    function getLocalDateString(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getDefaultSeason() {
+      const month = new Date().getMonth(); // 0-11
+      if (month === 11 || month <= 1) return "kis";
+      if (month >= 2 && month <= 4) return "ilkbahar";
+      if (month >= 5 && month <= 7) return "yaz";
+      return "sonbahar";
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function formatRelativeWear(isoDate) {
+      if (!isoDate) return "Hiç giyilmedi";
+      const now = new Date();
+      const d = new Date(isoDate);
+      const diffMs = now.setHours(0, 0, 0, 0) - d.setHours(0, 0, 0, 0);
+      const days = Math.round(diffMs / 86400000);
+      if (days <= 0) return "Bugün giyildi";
+      if (days === 1) return "Dün giyildi";
+      return `${days} gün önce`;
+    }
+
+    function daysSinceWear(isoDate) {
+      if (!isoDate) return 999;
+      return Math.max(0, (Date.now() - new Date(isoDate).getTime()) / 86400000);
+    }
+
+    function getItemById(id) {
+      return items.find((i) => i.id === id) || null;
+    }
+
+    function getSignedUrl(path) {
+      const cached = signedUrlCache.get(path);
+      if (!cached) return null;
+      if (cached.expiresAt < Date.now() + 60000) return null;
+      return cached.url;
+    }
+
+    function loadImageEl(url) {
       return new Promise((resolve, reject) => {
         const img = new Image();
         img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error("Görsel tarayıcıda açılamadı."));
+        img.onerror = () => reject(new Error("Görsel açılamadı."));
         img.src = url;
       });
     }
 
-    function canvasToBlob(canvas, mimeType, quality) {
-      return new Promise((resolve) => {
-        canvas.toBlob((blob) => resolve(blob), mimeType, quality);
-      });
+    function canvasToBlob(canvas, mime, quality) {
+      return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), mime, quality));
     }
 
-    // Resizes and compresses image in-browser with WebP -> JPEG fallback for iOS Safari
+    // In-browser compression with WebP -> JPEG fallback for iOS Safari
     async function compressImage(file) {
       const objectUrl = URL.createObjectURL(file);
       const canvas = document.createElement("canvas");
       try {
-        const img = await loadImage(objectUrl);
+        const img = await loadImageEl(objectUrl);
         let width = img.naturalWidth || img.width;
         let height = img.naturalHeight || img.height;
-
-        if (!width || !height) {
-          throw new Error("Görsel boyutları okunamadı.");
-        }
+        if (!width || !height) throw new Error("Görsel boyutları okunamadı.");
 
         if (width > MAX_IMAGE_DIM || height > MAX_IMAGE_DIM) {
           const scale = MAX_IMAGE_DIM / Math.max(width, height);
@@ -341,7 +1493,6 @@
         canvas.width = width;
         canvas.height = height;
         const ctx = canvas.getContext("2d");
-        // Fill white behind transparent PNGs in case JPEG fallback is used
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, width, height);
         ctx.drawImage(img, 0, 0, width, height);
@@ -350,270 +1501,1283 @@
         if (!blob || blob.type !== "image/webp") {
           blob = await canvasToBlob(canvas, "image/jpeg", 0.82);
         }
-        if (!blob) {
-          throw new Error("Görsel sıkıştırılamadı.");
-        }
+        if (!blob) throw new Error("Görsel sıkıştırılamadı.");
 
         const ext = blob.type === "image/webp" ? "webp" : "jpg";
         return { blob, ext, width, height };
       } finally {
         URL.revokeObjectURL(objectUrl);
-        // Release canvas memory promptly on iOS Safari
         canvas.width = 0;
         canvas.height = 0;
       }
     }
 
-    function setAuthenticatedUI(session) {
-      currentUser = session ? session.user : null;
-
-      if (currentUser) {
-        authCard.classList.add("hidden");
-        appCard.classList.remove("hidden");
-        userEmailEl.textContent = `Oturum: ${currentUser.email}`;
-
-        if (lastLoadedUserId !== currentUser.id) {
-          lastLoadedUserId = currentUser.id;
-          // Schedule outside auth callback to avoid client lock contention
-          setTimeout(() => {
-            loadItems();
-          }, 0);
-        }
-      } else {
-        lastLoadedUserId = null;
-        authCard.classList.remove("hidden");
-        appCard.classList.add("hidden");
-        userEmailEl.textContent = "";
-        itemsList.innerHTML = "";
-      }
+    function makePairKey(a, b) {
+      return a < b ? `${a}|${b}` : `${b}|${a}`;
     }
 
-    function renderItems(items, urlMap) {
-      itemsList.innerHTML = "";
+    function colorHarmonyScore(colorA, colorB) {
+      if (!colorA || !colorB) return 0;
+      if (colorA === "desenli" && colorB === "desenli") return -14;
+      const key = makePairKey(colorA, colorB);
+      if (CLASH_PAIRS.has(key)) return -9;
+      if (TONAL_PAIRS.has(key)) return 9;
+      if (CLASSIC_PAIRS.has(key)) return 8;
+      if (colorA === colorB) {
+        return colorA === "siyah" || colorA === "beyaz" || colorA === "krem" ? 7 : 5;
+      }
+      const metaA = COLOR_MAP[colorA];
+      const metaB = COLOR_MAP[colorB];
+      if ((metaA && metaA.neutral) && (metaB && metaB.neutral)) {
+        if (key === "lacivert|siyah" || key === "kahverengi|siyah") return 1;
+        return 7;
+      }
+      if ((metaA && metaA.neutral) || (metaB && metaB.neutral)) {
+        if (colorA === "desenli" || colorB === "desenli") return 7;
+        return 6;
+      }
+      return -2;
+    }
 
-      if (!items.length) {
-        const empty = document.createElement("p");
-        empty.className = "subtitle";
-        empty.textContent = "Henüz kayıtlı parça yok. İlk test fotoğrafını yukarıdan yükle.";
-        itemsList.appendChild(empty);
-        return;
+    function itemContextScore(item, ctx, isOuter = false) {
+      let score = 0;
+      const days = daysSinceWear(item.last_worn_at);
+      if (days >= 900) score += 4;
+      else if (days < 1) score -= 10;
+      else if (days <= 3) score -= 7;
+      else if (days <= 7) score -= 3;
+      else if (days >= 14) score += 3;
+
+      if (ctx.season !== "tumu") {
+        score += (item.seasons || []).includes(ctx.season) ? 6 : -14;
+      }
+      if (ctx.occasion !== "tumu") {
+        score += (item.occasions || []).includes(ctx.occasion) ? 6 : -10;
       }
 
-      for (const item of items) {
-        const card = document.createElement("div");
-        card.className = "item-card";
-
-        const signedUrl = urlMap.get(item.image_path);
-        if (signedUrl) {
-          const img = document.createElement("img");
-          img.className = "item-thumb";
-          img.src = signedUrl;
-          img.alt = item.title;
-          card.appendChild(img);
+      if (item.category !== "canta_aksesuar" && item.category !== "ayakkabi") {
+        if (ctx.temp === "soguk") {
+          if (item.warmth === 3) score += 5;
+          else if (item.warmth === 2) score += 2;
+          else score += isOuter ? -6 : -4;
+        } else if (ctx.temp === "ilik") {
+          if (item.warmth === 2) score += 5;
+          else if (item.warmth === 1) score += 3;
+          else score += isOuter ? 1 : -4;
         } else {
-          const placeholder = document.createElement("div");
-          placeholder.className = "item-thumb-placeholder";
-          placeholder.textContent = "Görsel yok";
-          card.appendChild(placeholder);
+          if (item.warmth === 1) score += 5;
+          else if (item.warmth === 2) score += 0;
+          else score -= 8;
         }
-
-        const info = document.createElement("div");
-        const titleEl = document.createElement("div");
-        titleEl.className = "item-title";
-        titleEl.textContent = item.title;
-
-        const metaEl = document.createElement("div");
-        metaEl.className = "item-meta";
-        const dateStr = new Date(item.created_at).toLocaleString("tr-TR");
-        const shortFile = item.image_path.split("/").pop();
-        metaEl.textContent = `${dateStr} · ${shortFile}`;
-
-        info.appendChild(titleEl);
-        info.appendChild(metaEl);
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "danger";
-        delBtn.textContent = "Sil";
-        delBtn.addEventListener("click", () => deleteItem(item, delBtn));
-
-        card.appendChild(info);
-        card.appendChild(delBtn);
-        itemsList.appendChild(card);
       }
+      return score;
     }
 
-    async function loadItems() {
-      if (!sb || !currentUser) return;
-      refreshBtn.disabled = true;
-      try {
-        const { data: items, error } = await sb
-          .from(TABLE_NAME)
-          .select("id, title, image_path, created_at")
-          .order("created_at", { ascending: false });
+    function getFilterContext() {
+      return {
+        season: document.getElementById("genSeason").value,
+        occasion: document.getElementById("genOccasion").value,
+        temp: document.getElementById("genTemp").value,
+        includeOuter: document.getElementById("includeOuterToggle").checked,
+        includeAcc: document.getElementById("includeAccToggle").checked,
+      };
+    }
 
-        if (error) throw error;
+    function pickWeightedTop(scoredList, topN = 6) {
+      if (!scoredList.length) return null;
+      scoredList.sort((a, b) => b.score - a.score);
+      const pool = scoredList.slice(0, Math.min(topN, scoredList.length));
+      // Mild jitter-weighted choice keeps recommendations fresh and well-paired
+      const minScore = pool[pool.length - 1].score;
+      const weights = pool.map((p) => Math.max(1, p.score - minScore + 2));
+      const total = weights.reduce((s, w) => s + w, 0);
+      let r = Math.random() * total;
+      for (let i = 0; i < pool.length; i++) {
+        r -= weights[i];
+        if (r <= 0) return pool[i].value;
+      }
+      return pool[0].value;
+    }
 
-        const urlMap = new Map();
-        if (items.length > 0) {
-          const paths = items.map((item) => item.image_path);
-          const { data: signedData, error: signedError } = await sb.storage
-            .from(BUCKET_NAME)
-            .createSignedUrls(paths, 3600);
+    function getCandidates(category, ctx, isOuter = false) {
+      const lockedId = lockedSlots[category];
+      if (lockedId) {
+        const lockedItem = getItemById(lockedId);
+        if (lockedItem) return [lockedItem];
+        delete lockedSlots[category];
+      }
+      const cleanPool = items.filter((i) => i.category === category && i.is_clean !== false);
+      if (!cleanPool.length) return [];
+      const scored = cleanPool.map((item) => ({
+        item,
+        score: itemContextScore(item, ctx, isOuter) + Math.random() * 1.5,
+      }));
+      scored.sort((a, b) => b.score - a.score);
+      return scored.slice(0, 25).map((entry) => entry.item);
+    }
 
-          if (signedError) {
-            log(`Uyarı: İmzalı görsel linki alınamadı -> ${signedError.message}`);
-          } else if (Array.isArray(signedData)) {
-            for (const entry of signedData) {
-              if (entry.signedUrl && !entry.error) {
-                urlMap.set(entry.path, entry.signedUrl);
-              }
+    function buildStyleNote(outfit, ctx) {
+      const selected = SLOT_ORDER.map((k) => outfit[k]).filter(Boolean);
+      if (!selected.length) return "";
+      const colors = [...new Set(selected.map((i) => i.color))];
+      const notes = [];
+
+      if (colors.length >= 2) {
+        const hasTonal = selected.some((a, i) =>
+          selected.slice(i + 1).some((b) => TONAL_PAIRS.has(makePairKey(a.color, b.color)))
+        );
+        const hasClassic = selected.some((a, i) =>
+          selected.slice(i + 1).some((b) => CLASSIC_PAIRS.has(makePairKey(a.color, b.color)))
+        );
+        const colorLabels = colors.slice(0, 3).map((c) => (COLOR_MAP[c] ? COLOR_MAP[c].label.toLowerCase() : c));
+        if (hasTonal) {
+          notes.push(`Tonal uyum: ${colorLabels.join(" + ")}`);
+        } else if (hasClassic) {
+          notes.push(`Klasik kontrast: ${colorLabels.join(" + ")}`);
+        } else if (colors.every((c) => COLOR_MAP[c] && COLOR_MAP[c].neutral)) {
+          notes.push(`Sade nötr palet: ${colorLabels.join(" + ")}`);
+        } else {
+          notes.push(`Ton dengesi: ${colorLabels.join(" + ")}`);
+        }
+      }
+
+      const freshItem = selected.find((i) => daysSinceWear(i.last_worn_at) >= 14);
+      if (freshItem) {
+        notes.push(`uzun süredir giyilmeyen "${freshItem.name}" öne çıkarıldı`);
+      }
+
+      if (ctx.temp === "soguk" && outfit.dis_giyim) {
+        notes.push("soğuk hava için katmanlı");
+      } else if (ctx.occasion !== "tumu" && OCCASION_MAP[ctx.occasion]) {
+        notes.push(`${OCCASION_MAP[ctx.occasion].label.toLowerCase()} ortamına uygun`);
+      }
+
+      return notes.join(" · ");
+    }
+
+    function generateOutfit() {
+      const ctx = getFilterContext();
+      const next = {
+        elbise: null,
+        ust: null,
+        alt: null,
+        dis_giyim: null,
+        ayakkabi: null,
+        canta_aksesuar: null,
+        styleNote: "",
+      };
+
+      const dressPool = getCandidates("elbise", ctx);
+      const topPool = getCandidates("ust", ctx);
+      const bottomPool = getCandidates("alt", ctx);
+
+      let useDress = outfitMode === "elbise";
+      if (outfitMode === "oto") {
+        if (lockedSlots.elbise) useDress = true;
+        else if (lockedSlots.ust || lockedSlots.alt) useDress = false;
+        else if (dressPool.length && (!topPool.length || !bottomPool.length || Math.random() < 0.28)) {
+          useDress = true;
+        } else {
+          useDress = false;
+        }
+      }
+
+      if (useDress) {
+        const picked = pickWeightedTop(
+          dressPool.map((item) => ({ value: item, score: itemContextScore(item, ctx) })),
+          6
+        );
+        next.elbise = picked;
+      } else {
+        if (topPool.length && bottomPool.length) {
+          const pairs = [];
+          for (const t of topPool) {
+            const tScore = itemContextScore(t, ctx);
+            for (const b of bottomPool) {
+              const score = tScore + itemContextScore(b, ctx) + colorHarmonyScore(t.color, b.color);
+              pairs.push({ value: { ust: t, alt: b }, score });
             }
           }
+          const bestPair = pickWeightedTop(pairs, 8);
+          if (bestPair) {
+            next.ust = bestPair.ust;
+            next.alt = bestPair.alt;
+          }
+        } else {
+          next.ust = topPool[0] || null;
+          next.alt = bottomPool[0] || null;
+        }
+      }
+
+      const coreItems = [next.elbise, next.ust, next.alt].filter(Boolean);
+
+      function pickCompanion(category, isOuter = false) {
+        const pool = getCandidates(category, ctx, isOuter);
+        if (!pool.length) return null;
+        const scored = pool.map((cand) => {
+          let s = itemContextScore(cand, ctx, isOuter);
+          for (const cItem of coreItems) {
+            s += colorHarmonyScore(cand.color, cItem.color) * 0.7;
+          }
+          return { value: cand, score: s };
+        });
+        return pickWeightedTop(scored, 5);
+      }
+
+      if (ctx.includeOuter || lockedSlots.dis_giyim) {
+        if (ctx.temp !== "sicak" || lockedSlots.dis_giyim) {
+          next.dis_giyim = pickCompanion("dis_giyim", true);
+        }
+      }
+
+      next.ayakkabi = pickCompanion("ayakkabi", false);
+      if (next.ayakkabi) coreItems.push(next.ayakkabi);
+
+      if (ctx.includeAcc || lockedSlots.canta_aksesuar) {
+        next.canta_aksesuar = pickCompanion("canta_aksesuar", false);
+      }
+
+      next.styleNote = buildStyleNote(next, ctx);
+      currentOutfit = next;
+      renderOutfit();
+    }
+
+    function swapSingleSlot(slotKey) {
+      const ctx = getFilterContext();
+      const currentItem = currentOutfit[slotKey];
+      const pool = items.filter(
+        (i) => i.category === slotKey && i.is_clean !== false && (!currentItem || i.id !== currentItem.id)
+      );
+      if (!pool.length) {
+        showToast("Bu kategoride başka temiz parça yok.");
+        return;
+      }
+
+      delete lockedSlots[slotKey];
+      const others = SLOT_ORDER.filter((k) => k !== slotKey).map((k) => currentOutfit[k]).filter(Boolean);
+      const scored = pool.map((cand) => {
+        let s = itemContextScore(cand, ctx, slotKey === "dis_giyim");
+        for (const o of others) {
+          s += colorHarmonyScore(cand.color, o.color);
+        }
+        return { value: cand, score: s };
+      });
+      currentOutfit[slotKey] = pickWeightedTop(scored, 4);
+      currentOutfit.styleNote = buildStyleNote(currentOutfit, ctx);
+      renderOutfit();
+    }
+
+    // Supabase Data Operations
+    async function ensureSignedUrls(paths) {
+      const missing = [...new Set(paths.filter((p) => p && !getSignedUrl(p)))];
+      if (!missing.length || !sb) return;
+      for (let i = 0; i < missing.length; i += 100) {
+        const chunk = missing.slice(i, i + 100);
+        const { data, error } = await sb.storage
+          .from(BUCKET_NAME)
+          .createSignedUrls(chunk, SIGNED_URL_TTL);
+        if (error) {
+          console.warn("Signed URL warning:", error.message);
+          continue;
+        }
+        const expiresAt = Date.now() + SIGNED_URL_TTL * 1000;
+        for (const entry of data || []) {
+          if (entry.signedUrl && !entry.error) {
+            signedUrlCache.set(entry.path, { url: entry.signedUrl, expiresAt });
+          }
+        }
+      }
+    }
+
+    async function loadAllData(showMessage = false) {
+      if (!sb || !currentUser) return;
+      try {
+        const [itemsRes, logsRes] = await Promise.all([
+          sb.from(ITEMS_TABLE).select("*").order("created_at", { ascending: false }),
+          sb.from(LOGS_TABLE).select("*").order("created_at", { ascending: false }).limit(120),
+        ]);
+
+        if (itemsRes.error) throw itemsRes.error;
+        if (logsRes.error) throw logsRes.error;
+
+        items = itemsRes.data || [];
+        logs = logsRes.data || [];
+
+        await ensureSignedUrls(items.map((i) => i.image_path));
+        updateHeaderStats();
+
+        const hasCurrent = SLOT_ORDER.some((k) => currentOutfit[k]);
+        if (!hasCurrent) {
+          generateOutfit();
+        } else {
+          // Refresh references inside currentOutfit after reload
+          for (const k of SLOT_ORDER) {
+            if (currentOutfit[k]) {
+              currentOutfit[k] = getItemById(currentOutfit[k].id);
+            }
+          }
+          renderOutfit();
         }
 
-        renderItems(items, urlMap);
-        log(`Liste güncellendi: ${items.length} kayıt bulundu.`);
+        renderWardrobe();
+        renderHistory();
+
+        if (showMessage) showToast("Veriler güncellendi.", "success");
       } catch (err) {
-        log(`HATA (liste okunamadı): ${err.message || err}`);
+        showToast("Veri yüklenemedi: " + (err.message || err), "error");
+      }
+    }
+
+    async function uploadCompressedPhoto(file) {
+      const { blob, ext, width, height } = await compressImage(file);
+      const buffer = await blob.arrayBuffer();
+      const filePath = `${currentUser.id}/items/${generateId()}.${ext}`;
+      const { error } = await sb.storage.from(BUCKET_NAME).upload(filePath, buffer, {
+        contentType: blob.type,
+        upsert: false,
+      });
+      if (error) throw error;
+      return { filePath, size: blob.size, type: blob.type, width, height };
+    }
+
+    // UI Builders
+    function createMediaNode(item, className) {
+      const url = item ? getSignedUrl(item.image_path) : null;
+      if (url) {
+        const img = el("img", className || "");
+        img.src = url;
+        img.alt = item.name;
+        img.loading = "lazy";
+        return img;
+      }
+      return el("div", "placeholder-box", "Görsel yüklenemedi");
+    }
+
+    function renderSingleChips(containerId, list, selectedKey, onSelect) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      for (const opt of list) {
+        const btn = el("button", "chip" + (opt.key === selectedKey ? " active" : ""), opt.label);
+        btn.type = "button";
+        btn.addEventListener("click", () => onSelect(opt.key));
+        container.appendChild(btn);
+      }
+    }
+
+    function renderMultiChips(containerId, list, selectedArr, onToggle) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      for (const opt of list) {
+        const active = selectedArr.includes(opt.key);
+        const btn = el("button", "chip" + (active ? " active" : ""), opt.label);
+        btn.type = "button";
+        btn.addEventListener("click", () => onToggle(opt.key));
+        container.appendChild(btn);
+      }
+    }
+
+    function renderColorSwatches(containerId, selectedKey, onSelect) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      for (const col of COLORS) {
+        const btn = el("button", "swatch-btn" + (col.key === selectedKey ? " active" : ""));
+        btn.type = "button";
+        const circle = el("span", "swatch-circle");
+        circle.style.background = col.css;
+        btn.appendChild(circle);
+        btn.appendChild(el("span", "", col.label));
+        btn.addEventListener("click", () => onSelect(col.key));
+        container.appendChild(btn);
+      }
+    }
+
+    function updateHeaderStats() {
+      const cleanCount = items.filter((i) => i.is_clean !== false).length;
+      const dirtyCount = items.length - cleanCount;
+      const meta = dirtyCount > 0
+        ? `${items.length} parça · ${dirtyCount} yıkamada`
+        : `${items.length} parça hazır`;
+      document.getElementById("headerStats").textContent = meta;
+      document.getElementById("statTotal").textContent = String(items.length);
+      document.getElementById("statClean").textContent = String(cleanCount);
+      document.getElementById("statLogs").textContent = String(logs.length);
+    }
+
+    function renderOutfit() {
+      const container = document.getElementById("outfitContainer");
+      const actionsCard = document.getElementById("outfitActions");
+      container.innerHTML = "";
+
+      if (!items.length) {
+        actionsCard.classList.add("hidden");
+        const empty = el("div", "empty-state");
+        empty.appendChild(el("h3", "", "Dolabın henüz boş"));
+        empty.appendChild(el("p", "", "Başlamak için en sık giydiğin 6–10 parçayı ekle, günlük kombin önerileri hemen oluşsun."));
+        const goAdd = el("button", "btn btn-primary", "İlk Parçayı Ekle");
+        goAdd.type = "button";
+        goAdd.addEventListener("click", () => switchTab("ekle"));
+        empty.appendChild(goAdd);
+        container.appendChild(empty);
+        return;
+      }
+
+      const selectedSlots = SLOT_ORDER.filter((k) => currentOutfit[k]);
+      if (!selectedSlots.length) {
+        actionsCard.classList.add("hidden");
+        const empty = el("div", "empty-state");
+        empty.appendChild(el("h3", "", "Uygun parça bulunamadı"));
+        empty.appendChild(el("p", "", "Seçili modda (ör. Elbise) temiz parça olmayabilir. Modu değiştir veya yeni parça ekle."));
+        const resetBtn = el("button", "btn btn-secondary", "Üst + Alt moduna geç");
+        resetBtn.type = "button";
+        resetBtn.addEventListener("click", () => {
+          setOutfitMode("ust_alt");
+          generateOutfit();
+        });
+        empty.appendChild(resetBtn);
+        container.appendChild(empty);
+        return;
+      }
+
+      const grid = el("div", "outfit-grid");
+      for (const slotKey of selectedSlots) {
+        const item = currentOutfit[slotKey];
+        const isLocked = lockedSlots[slotKey] === item.id;
+        const card = el("div", "slot-card" + (isLocked ? " locked" : ""));
+
+        const media = el("div", "slot-media");
+        media.appendChild(createMediaNode(item));
+        media.appendChild(el("span", "slot-badge", CAT_MAP[slotKey] ? CAT_MAP[slotKey].short : slotKey));
+        media.style.cursor = "pointer";
+        media.addEventListener("click", () => openEditModal(item));
+
+        const body = el("div", "slot-body");
+        body.appendChild(el("div", "slot-name", item.name));
+
+        const meta = el("div", "slot-meta");
+        const colorInfo = COLOR_MAP[item.color];
+        if (colorInfo) {
+          const dot = el("span", "color-dot");
+          dot.style.background = colorInfo.css;
+          meta.appendChild(dot);
+          meta.appendChild(el("span", "", colorInfo.label));
+        }
+        meta.appendChild(el("span", "", `· ${formatRelativeWear(item.last_worn_at)}`));
+        body.appendChild(meta);
+
+        const actions = el("div", "slot-actions");
+        const lockBtn = el("button", "mini-action" + (isLocked ? " active" : ""), isLocked ? "Kilitli" : "Kilitle");
+        lockBtn.type = "button";
+        lockBtn.addEventListener("click", () => {
+          if (lockedSlots[slotKey] === item.id) {
+            delete lockedSlots[slotKey];
+          } else {
+            lockedSlots[slotKey] = item.id;
+          }
+          renderOutfit();
+        });
+
+        const swapBtn = el("button", "mini-action", "Değiştir");
+        swapBtn.type = "button";
+        swapBtn.addEventListener("click", () => swapSingleSlot(slotKey));
+
+        actions.appendChild(lockBtn);
+        actions.appendChild(swapBtn);
+        body.appendChild(actions);
+
+        card.appendChild(media);
+        card.appendChild(body);
+        grid.appendChild(card);
+      }
+
+      container.appendChild(grid);
+      actionsCard.classList.remove("hidden");
+      document.getElementById("styleNoteBox").textContent =
+        currentOutfit.styleNote || "Filtrelerine göre dengeli bir kombin hazırlandı.";
+
+      const unlockRow = document.getElementById("unlockAllRow");
+      unlockRow.classList.toggle("hidden", Object.keys(lockedSlots).length === 0);
+    }
+
+    function renderWardrobeFilters() {
+      const row = document.getElementById("categoryFilterRow");
+      row.innerHTML = "";
+      const allBtn = el("button", "chip" + (wardrobeCategoryFilter === "tumu" ? " active" : ""), "Tümü");
+      allBtn.type = "button";
+      allBtn.addEventListener("click", () => {
+        wardrobeCategoryFilter = "tumu";
+        renderWardrobeFilters();
+        renderWardrobe();
+      });
+      row.appendChild(allBtn);
+
+      for (const cat of CATEGORIES) {
+        const btn = el("button", "chip" + (wardrobeCategoryFilter === cat.key ? " active" : ""), cat.short);
+        btn.type = "button";
+        btn.addEventListener("click", () => {
+          wardrobeCategoryFilter = cat.key;
+          renderWardrobeFilters();
+          renderWardrobe();
+        });
+        row.appendChild(btn);
+      }
+    }
+
+    function renderWardrobe() {
+      const grid = document.getElementById("wardrobeGrid");
+      const countEl = document.getElementById("wardrobeCount");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const seasonFilter = document.getElementById("wardrobeSeasonFilter").value;
+      const onlyClean = document.getElementById("onlyCleanFilter").checked;
+
+      const filtered = items.filter((item) => {
+        if (wardrobeCategoryFilter !== "tumu" && item.category !== wardrobeCategoryFilter) return false;
+        if (seasonFilter !== "tumu" && !(item.seasons || []).includes(seasonFilter)) return false;
+        if (onlyClean && item.is_clean === false) return false;
+        if (query) {
+          const colorLabel = COLOR_MAP[item.color] ? COLOR_MAP[item.color].label.toLowerCase() : "";
+          const catLabel = CAT_MAP[item.category] ? CAT_MAP[item.category].label.toLowerCase() : "";
+          const hay = `${item.name.toLowerCase()} ${colorLabel} ${catLabel}`;
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      countEl.textContent = `${filtered.length} parça gösteriliyor`;
+      grid.innerHTML = "";
+
+      if (!filtered.length) {
+        const empty = el("div", "empty-state");
+        empty.style.gridColumn = "1 / -1";
+        empty.appendChild(el("h3", "", items.length ? "Sonuç bulunamadı" : "Gardırop boş"));
+        empty.appendChild(el("p", "", items.length ? "Filtreleri temizlemeyi dene." : "Ekle sekmesinden ilk parçayı yükle."));
+        grid.appendChild(empty);
+        return;
+      }
+
+      for (const item of filtered) {
+        const card = el("button", "item-card" + (item.is_clean === false ? " dirty" : ""));
+        card.type = "button";
+        card.addEventListener("click", () => openEditModal(item));
+
+        const media = el("div", "item-media");
+        media.appendChild(createMediaNode(item));
+        if (item.is_clean === false) {
+          media.appendChild(el("span", "pill-overlay laundry", "Yıkamada"));
+        }
+        if ((item.wear_count || 0) > 0) {
+          media.appendChild(el("span", "pill-overlay", `${item.wear_count}×`));
+        }
+
+        const info = el("div", "item-info");
+        info.appendChild(el("div", "item-name", item.name));
+
+        const sub = el("div", "item-sub");
+        const colorInfo = COLOR_MAP[item.color];
+        if (colorInfo) {
+          const dot = el("span", "color-dot");
+          dot.style.background = colorInfo.css;
+          sub.appendChild(dot);
+          sub.appendChild(el("span", "", colorInfo.label));
+        }
+        const warmthLbl = WARMTH_MAP[item.warmth] ? WARMTH_MAP[item.warmth].label : "";
+        if (warmthLbl) sub.appendChild(el("span", "", `· ${warmthLbl}`));
+
+        info.appendChild(sub);
+        card.appendChild(media);
+        card.appendChild(info);
+        grid.appendChild(card);
+      }
+    }
+
+    function renderHistory() {
+      const listEl = document.getElementById("historyList");
+      listEl.innerHTML = "";
+
+      const filtered = logs.filter((l) => (historySubTab === "worn" ? l.is_worn : l.is_favorite));
+
+      if (!filtered.length) {
+        const empty = el("div", "empty-state");
+        empty.appendChild(
+          el("h3", "", historySubTab === "worn" ? "Henüz giyim kaydı yok" : "Henüz favori kombin yok")
+        );
+        empty.appendChild(
+          el(
+            "p",
+            "",
+            historySubTab === "worn"
+              ? "Kombin sekmesinde beğendiğin bir öneri için 'Bugün Giydim'e bas."
+              : "Tekrar giymek istediğin kombinleri 'Favori' butonuyla sakla."
+          )
+        );
+        listEl.appendChild(empty);
+        return;
+      }
+
+      for (const entry of filtered) {
+        const card = el("div", "log-card");
+
+        const header = el("div", "log-header");
+        const titleBox = el("div");
+        const defaultTitle = entry.title || (entry.occasion && OCCASION_MAP[entry.occasion]
+          ? `${OCCASION_MAP[entry.occasion].label} kombini`
+          : "Günlük kombin");
+        titleBox.appendChild(el("div", "log-title", defaultTitle));
+
+        const dateLabel = entry.is_worn
+          ? new Date(entry.worn_date + "T12:00:00").toLocaleDateString("tr-TR", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })
+          : "Kayıtlı favori";
+        titleBox.appendChild(el("div", "log-date", dateLabel));
+
+        header.appendChild(titleBox);
+        if (entry.is_favorite) {
+          header.appendChild(el("span", "chip", "★ Favori"));
+        }
+        card.appendChild(header);
+
+        const thumbs = el("div", "log-thumbs");
+        for (const itemId of entry.item_ids || []) {
+          const item = getItemById(itemId);
+          const wrap = el("div", "log-thumb");
+          if (item && getSignedUrl(item.image_path)) {
+            const img = el("img");
+            img.src = getSignedUrl(item.image_path);
+            img.alt = item.name;
+            wrap.appendChild(img);
+            wrap.appendChild(el("span", "", item.name));
+          } else {
+            wrap.appendChild(el("div", "log-thumb-empty", item ? "Görsel yok" : "Silinmiş"));
+            wrap.appendChild(el("span", "", item ? item.name : "—"));
+          }
+          thumbs.appendChild(wrap);
+        }
+        card.appendChild(thumbs);
+
+        const btnRow = el("div", "btn-row");
+        if (historySubTab === "fav") {
+          const wearTodayBtn = el("button", "btn btn-warm btn-sm", "Bugün Giydim");
+          wearTodayBtn.type = "button";
+          wearTodayBtn.addEventListener("click", () => logOutfitByIds(entry.item_ids, entry.occasion, entry.title));
+          btnRow.appendChild(wearTodayBtn);
+        } else {
+          const favBtn = el("button", "btn btn-secondary btn-sm", entry.is_favorite ? "Favoriden Çıkar" : "Favori Yap");
+          favBtn.type = "button";
+          favBtn.addEventListener("click", () => toggleLogFavorite(entry));
+          btnRow.appendChild(favBtn);
+        }
+
+        const delBtn = el("button", "btn btn-danger btn-sm", "Sil");
+        delBtn.type = "button";
+        delBtn.addEventListener("click", () => deleteLogEntry(entry));
+        btnRow.appendChild(delBtn);
+
+        card.appendChild(btnRow);
+        listEl.appendChild(card);
+      }
+    }
+
+    function renderAddFormControls() {
+      renderSingleChips("addCategoryChips", CATEGORIES.map((c) => ({ key: c.key, label: c.short })), addState.category, (key) => {
+        addState.category = key;
+        renderAddFormControls();
+      });
+      renderColorSwatches("addColorSwatches", addState.color, (key) => {
+        addState.color = key;
+        renderAddFormControls();
+      });
+      renderSingleChips("addWarmthChips", WARMTH_LEVELS, addState.warmth, (key) => {
+        addState.warmth = key;
+        renderAddFormControls();
+      });
+      renderMultiChips("addSeasonChips", SEASONS, addState.seasons, (key) => {
+        toggleArrayValue(addState.seasons, key, true);
+        renderAddFormControls();
+      });
+      renderMultiChips("addOccasionChips", OCCASIONS, addState.occasions, (key) => {
+        toggleArrayValue(addState.occasions, key, true);
+        renderAddFormControls();
+      });
+    }
+
+    function renderEditFormControls() {
+      renderSingleChips("editCategoryChips", CATEGORIES.map((c) => ({ key: c.key, label: c.short })), editState.category, (key) => {
+        editState.category = key;
+        renderEditFormControls();
+      });
+      renderColorSwatches("editColorSwatches", editState.color, (key) => {
+        editState.color = key;
+        renderEditFormControls();
+      });
+      renderSingleChips("editWarmthChips", WARMTH_LEVELS, editState.warmth, (key) => {
+        editState.warmth = key;
+        renderEditFormControls();
+      });
+      renderMultiChips("editSeasonChips", SEASONS, editState.seasons, (key) => {
+        toggleArrayValue(editState.seasons, key, true);
+        renderEditFormControls();
+      });
+      renderMultiChips("editOccasionChips", OCCASIONS, editState.occasions, (key) => {
+        toggleArrayValue(editState.occasions, key, true);
+        renderEditFormControls();
+      });
+    }
+
+    function toggleArrayValue(arr, value, keepOne = false) {
+      const idx = arr.indexOf(value);
+      if (idx >= 0) {
+        if (keepOne && arr.length === 1) return;
+        arr.splice(idx, 1);
+      } else {
+        arr.push(value);
+      }
+    }
+
+    function setOutfitMode(mode) {
+      outfitMode = mode;
+      document.querySelectorAll("#modeChips .chip").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+      });
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById("tabKombin").classList.toggle("hidden", tab !== "kombin");
+      document.getElementById("tabDolap").classList.toggle("hidden", tab !== "dolap");
+      document.getElementById("tabEkle").classList.toggle("hidden", tab !== "ekle");
+      document.getElementById("tabGecmis").classList.toggle("hidden", tab !== "gecmis");
+
+      document.querySelectorAll("#bottomNav .nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Actions: Wear, Favorite, Delete Log
+    async function logOutfitByIds(itemIds, occasion = null, title = null) {
+      const validIds = (itemIds || []).filter(Boolean);
+      if (!validIds.length) return;
+
+      const btn = document.getElementById("wearBtn");
+      btn.disabled = true;
+      try {
+        const wornDate = getLocalDateString();
+        const nowIso = new Date().toISOString();
+        const occ = occasion && occasion !== "tumu" ? occasion : null;
+
+        const { error: logError } = await sb.from(LOGS_TABLE).insert({
+          user_id: currentUser.id,
+          title: title || null,
+          item_ids: validIds,
+          occasion: occ,
+          worn_date: wornDate,
+          is_worn: true,
+          is_favorite: false,
+        });
+        if (logError) throw logError;
+
+        await Promise.all(
+          validIds.map((id) => {
+            const item = getItemById(id);
+            if (!item) return Promise.resolve();
+            return sb
+              .from(ITEMS_TABLE)
+              .update({
+                wear_count: (item.wear_count || 0) + 1,
+                last_worn_at: nowIso,
+              })
+              .eq("id", id);
+          })
+        );
+
+        showToast("Kombin bugünün geçmişine kaydedildi!", "success");
+        await loadAllData(false);
+      } catch (err) {
+        showToast("Kaydedilemedi: " + (err.message || err), "error");
       } finally {
-        refreshBtn.disabled = false;
+        btn.disabled = false;
       }
     }
 
-    async function deleteItem(item, buttonEl) {
-      if (!sb || !currentUser) return;
-      buttonEl.disabled = true;
+    async function toggleLogFavorite(entry) {
       try {
-        const { error: storageError } = await sb.storage
-          .from(BUCKET_NAME)
-          .remove([item.image_path]);
-        if (storageError) throw storageError;
-
-        const { error: dbError } = await sb
-          .from(TABLE_NAME)
-          .delete()
-          .eq("id", item.id);
-        if (dbError) throw dbError;
-
-        log(`Silindi: "${item.title}"`);
-        await loadItems();
+        const { error } = await sb
+          .from(LOGS_TABLE)
+          .update({ is_favorite: !entry.is_favorite })
+          .eq("id", entry.id);
+        if (error) throw error;
+        entry.is_favorite = !entry.is_favorite;
+        renderHistory();
+        showToast(entry.is_favorite ? "Favorilere eklendi." : "Favorilerden çıkarıldı.");
       } catch (err) {
-        log(`HATA (silme): ${err.message || err}`);
-        buttonEl.disabled = false;
+        showToast("Güncellenemedi: " + (err.message || err), "error");
       }
     }
 
-    clearLogBtn.addEventListener("click", () => {
-      logEl.textContent = "";
-    });
-
-    loginForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (!sb) return;
-      loginBtn.disabled = true;
+    async function deleteLogEntry(entry) {
       try {
-        const { data, error } = await sb.auth.signInWithPassword({
-          email: emailInput.value.trim(),
-          password: passwordInput.value,
+        const { error } = await sb.from(LOGS_TABLE).delete().eq("id", entry.id);
+        if (error) throw error;
+        logs = logs.filter((l) => l.id !== entry.id);
+        updateHeaderStats();
+        renderHistory();
+        showToast("Kayıt silindi.");
+      } catch (err) {
+        showToast("Silinemedi: " + (err.message || err), "error");
+      }
+    }
+
+    // Edit Modal Handling
+    function resetDeleteArm() {
+      editState.deleteArmed = false;
+      clearTimeout(editState.deleteTimer);
+      const delBtn = document.getElementById("editDeleteBtn");
+      delBtn.textContent = "Sil";
+      delBtn.className = "btn btn-danger";
+    }
+
+    function openEditModal(item) {
+      editState.itemId = item.id;
+      editState.category = item.category;
+      editState.color = item.color;
+      editState.warmth = item.warmth || 2;
+      editState.seasons = [...(item.seasons || ["ilkbahar", "yaz", "sonbahar", "kis"])];
+      editState.occasions = [...(item.occasions || ["gunluk"])];
+      if (editState.previewUrl) {
+        URL.revokeObjectURL(editState.previewUrl);
+        editState.previewUrl = null;
+      }
+
+      document.getElementById("editPhotoInput").value = "";
+      document.getElementById("editPhotoPreview").src = getSignedUrl(item.image_path) || "";
+      document.getElementById("editName").value = item.name;
+      document.getElementById("editIsClean").checked = item.is_clean !== false;
+      document.getElementById("editWearMeta").textContent =
+        `${item.wear_count || 0} kez giyildi · ${formatRelativeWear(item.last_worn_at)}`;
+      resetDeleteArm();
+      renderEditFormControls();
+      document.getElementById("editModal").classList.remove("hidden");
+    }
+
+    function closeEditModal() {
+      resetDeleteArm();
+      if (editState.previewUrl) {
+        URL.revokeObjectURL(editState.previewUrl);
+        editState.previewUrl = null;
+      }
+      document.getElementById("editModal").classList.add("hidden");
+    }
+
+    // Auth UI Switch
+    function setAuthState(session) {
+      currentUser = session ? session.user : null;
+      const authView = document.getElementById("authView");
+      const appView = document.getElementById("appView");
+      const bottomNav = document.getElementById("bottomNav");
+
+      if (currentUser) {
+        authView.classList.add("hidden");
+        appView.classList.remove("hidden");
+        bottomNav.classList.remove("hidden");
+        document.getElementById("settingsUserEmail").textContent = `Oturum: ${currentUser.email}`;
+        if (loadedUserId !== currentUser.id) {
+          loadedUserId = currentUser.id;
+          setTimeout(() => loadAllData(false), 0);
+        }
+      } else {
+        loadedUserId = null;
+        items = [];
+        logs = [];
+        signedUrlCache.clear();
+        lockedSlots = {};
+        currentOutfit = { elbise: null, ust: null, alt: null, dis_giyim: null, ayakkabi: null, canta_aksesuar: null, styleNote: "" };
+        authView.classList.remove("hidden");
+        appView.classList.add("hidden");
+        bottomNav.classList.add("hidden");
+      }
+    }
+
+    // Event Listeners
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sb) return;
+      const btn = document.getElementById("loginBtn");
+      const errBox = document.getElementById("loginError");
+      errBox.textContent = "";
+      btn.disabled = true;
+      try {
+        const { error } = await sb.auth.signInWithPassword({
+          email: document.getElementById("loginEmail").value.trim(),
+          password: document.getElementById("loginPassword").value,
         });
         if (error) throw error;
-        passwordInput.value = "";
-        log(`Giriş başarılı: ${data.user.email}`);
+        document.getElementById("loginPassword").value = "";
       } catch (err) {
-        log(`HATA (giriş): ${err.message || err}`);
+        errBox.textContent = err.message || "Giriş yapılamadı.";
       } finally {
-        loginBtn.disabled = false;
+        btn.disabled = false;
       }
     });
 
-    logoutBtn.addEventListener("click", async () => {
-      if (!sb) return;
-      const { error } = await sb.auth.signOut();
-      if (error) {
-        log(`HATA (çıkış): ${error.message}`);
-      } else {
-        log("Çıkış yapıldı.");
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      document.getElementById("settingsModal").classList.add("hidden");
+      await sb.auth.signOut();
+    });
+
+    document.querySelectorAll("#bottomNav .nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("#modeChips .chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setOutfitMode(btn.dataset.mode);
+        if (btn.dataset.mode === "elbise") {
+          delete lockedSlots.ust;
+          delete lockedSlots.alt;
+        } else if (btn.dataset.mode === "ust_alt") {
+          delete lockedSlots.elbise;
+        }
+        generateOutfit();
+      });
+    });
+
+    ["genSeason", "genOccasion", "genTemp", "includeOuterToggle", "includeAccToggle"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", () => generateOutfit());
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => generateOutfit());
+
+    document.getElementById("unlockAllBtn").addEventListener("click", () => {
+      lockedSlots = {};
+      renderOutfit();
+    });
+
+    document.getElementById("wearBtn").addEventListener("click", () => {
+      const ids = SLOT_ORDER.map((k) => currentOutfit[k]?.id).filter(Boolean);
+      const occ = document.getElementById("genOccasion").value;
+      logOutfitByIds(ids, occ, null);
+    });
+
+    document.getElementById("saveFavBtn").addEventListener("click", () => {
+      document.getElementById("favTitleInput").value = "";
+      document.getElementById("favModal").classList.remove("hidden");
+    });
+
+    document.getElementById("closeFavModal").addEventListener("click", () => {
+      document.getElementById("favModal").classList.add("hidden");
+    });
+
+    document.getElementById("cancelFavBtn").addEventListener("click", () => {
+      document.getElementById("favModal").classList.add("hidden");
+    });
+
+    document.getElementById("favForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const ids = SLOT_ORDER.map((k) => currentOutfit[k]?.id).filter(Boolean);
+      if (!ids.length) return;
+      const btn = document.getElementById("favSubmitBtn");
+      btn.disabled = true;
+      try {
+        const occ = document.getElementById("genOccasion").value;
+        const { error } = await sb.from(LOGS_TABLE).insert({
+          user_id: currentUser.id,
+          title: document.getElementById("favTitleInput").value.trim() || null,
+          item_ids: ids,
+          occasion: occ !== "tumu" ? occ : null,
+          worn_date: getLocalDateString(),
+          is_worn: false,
+          is_favorite: true,
+        });
+        if (error) throw error;
+        document.getElementById("favModal").classList.add("hidden");
+        showToast("Favorilere eklendi!", "success");
+        await loadAllData(false);
+      } catch (err) {
+        showToast("Kaydedilemedi: " + (err.message || err), "error");
+      } finally {
+        btn.disabled = false;
       }
     });
 
-    refreshBtn.addEventListener("click", () => {
-      loadItems();
-    });
+    // Wardrobe filters
+    document.getElementById("searchInput").addEventListener("input", () => renderWardrobe());
+    document.getElementById("wardrobeSeasonFilter").addEventListener("change", () => renderWardrobe());
+    document.getElementById("onlyCleanFilter").addEventListener("change", () => renderWardrobe());
 
-    uploadForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (!sb || !currentUser) return;
+    // Add item photo preview
+    document.getElementById("addPhotoInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      const preview = document.getElementById("addPhotoPreview");
+      const placeholder = document.getElementById("addPhotoPlaceholder");
+      const info = document.getElementById("addCompressInfo");
 
-      const file = photoInput.files && photoInput.files[0];
+      if (addState.previewUrl) {
+        URL.revokeObjectURL(addState.previewUrl);
+        addState.previewUrl = null;
+      }
+
       if (!file) {
-        log("Lütfen önce bir fotoğraf seç.");
+        preview.classList.add("hidden");
+        placeholder.classList.remove("hidden");
+        info.textContent = "";
         return;
       }
 
-      const title = titleInput.value.trim() || "Test Parçası";
-      saveBtn.disabled = true;
-      const startTime = performance.now();
+      addState.previewUrl = URL.createObjectURL(file);
+      preview.src = addState.previewUrl;
+      preview.classList.remove("hidden");
+      placeholder.classList.add("hidden");
+      info.textContent = `Seçilen dosya: ${formatBytes(file.size)} (kaydederken otomatik küçültülecek)`;
+    });
+
+    // Add item submit
+    document.getElementById("addItemForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const file = document.getElementById("addPhotoInput").files[0];
+      const name = document.getElementById("addName").value.trim();
+      if (!file) {
+        showToast("Lütfen bir fotoğraf seç.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("addSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Yükleniyor…";
 
       try {
-        log(`Orijinal dosya: ${file.type || "bilinmiyor"} · ${formatBytes(file.size)}`);
+        const uploaded = await uploadCompressedPhoto(file);
+        const { error: dbError } = await sb.from(ITEMS_TABLE).insert({
+          user_id: currentUser.id,
+          name,
+          category: addState.category,
+          color: addState.color,
+          seasons: [...addState.seasons],
+          occasions: [...addState.occasions],
+          warmth: addState.warmth,
+          image_path: uploaded.filePath,
+          is_clean: true,
+        });
 
-        const { blob, ext, width, height } = await compressImage(file);
-        log(`Sıkıştırıldı: ${blob.type} · ${width}x${height} · ${formatBytes(blob.size)}`);
-
-        const filePath = `${currentUser.id}/${generateId()}.${ext}`;
-
-        const { error: uploadError } = await sb.storage
-          .from(BUCKET_NAME)
-          .upload(filePath, blob, {
-            contentType: blob.type,
-            upsert: false,
-          });
-        if (uploadError) throw uploadError;
-
-        const { error: insertError } = await sb
-          .from(TABLE_NAME)
-          .insert({
-            user_id: currentUser.id,
-            title,
-            image_path: filePath,
-          });
-
-        if (insertError) {
-          // Clean up uploaded file if database insert fails
-          await sb.storage.from(BUCKET_NAME).remove([filePath]);
-          throw insertError;
+        if (dbError) {
+          await sb.storage.from(BUCKET_NAME).remove([uploaded.filePath]);
+          throw dbError;
         }
 
-        const elapsedMs = Math.round(performance.now() - startTime);
-        log(`KAYIT BAŞARILI (${elapsedMs} ms): "${title}"`);
+        showToast(`"${name}" eklendi (${formatBytes(uploaded.size)})`, "success");
+        document.getElementById("addItemForm").reset();
+        if (addState.previewUrl) {
+          URL.revokeObjectURL(addState.previewUrl);
+          addState.previewUrl = null;
+        }
+        document.getElementById("addPhotoPreview").classList.add("hidden");
+        document.getElementById("addPhotoPlaceholder").classList.remove("hidden");
+        document.getElementById("addCompressInfo").textContent = "";
 
-        titleInput.value = "";
-        photoInput.value = "";
-        await loadItems();
+        await loadAllData(false);
+        switchTab("dolap");
       } catch (err) {
-        log(`HATA (kayıt/yükleme): ${err.message || err}`);
+        showToast("Kayıt hatası: " + (err.message || err), "error");
       } finally {
-        saveBtn.disabled = false;
+        btn.disabled = false;
+        btn.textContent = "Dolaba Kaydet";
       }
     });
 
-    function init() {
-      const isStandalone =
-        window.navigator.standalone === true ||
-        window.matchMedia("(display-mode: standalone)").matches;
-      log(`Mod: ${isStandalone ? "Ana Ekran (PWA)" : "Tarayıcı sekmesi"}`);
+    // Edit modal events
+    document.getElementById("closeEditModal").addEventListener("click", closeEditModal);
+    document.getElementById("editPhotoInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (editState.previewUrl) URL.revokeObjectURL(editState.previewUrl);
+      editState.previewUrl = URL.createObjectURL(file);
+      document.getElementById("editPhotoPreview").src = editState.previewUrl;
+    });
 
-      if (!window.supabase || typeof window.supabase.createClient !== "function") {
-        log("HATA: Supabase JS kütüphanesi yüklenemedi. İnternet bağlantısını kontrol et.");
+    document.getElementById("buildWithItemBtn").addEventListener("click", () => {
+      const item = getItemById(editState.itemId);
+      if (!item) return;
+      if (item.category === "elbise") {
+        setOutfitMode("elbise");
+        delete lockedSlots.ust;
+        delete lockedSlots.alt;
+      } else if (item.category === "ust" || item.category === "alt") {
+        setOutfitMode("ust_alt");
+        delete lockedSlots.elbise;
+      }
+      lockedSlots[item.category] = item.id;
+      if (!item.is_clean) {
+        showToast("Bu parça yıkamada görünse de kombine kilitlendi.");
+      }
+      closeEditModal();
+      switchTab("kombin");
+      generateOutfit();
+    });
+
+    document.getElementById("editItemForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const item = getItemById(editState.itemId);
+      if (!item) return;
+
+      const btn = document.getElementById("editSaveBtn");
+      btn.disabled = true;
+      let newPath = item.image_path;
+      let replacedPhoto = false;
+
+      try {
+        const newFile = document.getElementById("editPhotoInput").files[0];
+        if (newFile) {
+          const uploaded = await uploadCompressedPhoto(newFile);
+          newPath = uploaded.filePath;
+          replacedPhoto = true;
+        }
+
+        const { error } = await sb
+          .from(ITEMS_TABLE)
+          .update({
+            name: document.getElementById("editName").value.trim(),
+            category: editState.category,
+            color: editState.color,
+            warmth: editState.warmth,
+            seasons: [...editState.seasons],
+            occasions: [...editState.occasions],
+            is_clean: document.getElementById("editIsClean").checked,
+            image_path: newPath,
+          })
+          .eq("id", item.id);
+
+        if (error) {
+          if (replacedPhoto) await sb.storage.from(BUCKET_NAME).remove([newPath]);
+          throw error;
+        }
+
+        if (replacedPhoto && item.image_path && item.image_path !== newPath) {
+          await sb.storage.from(BUCKET_NAME).remove([item.image_path]);
+          signedUrlCache.delete(item.image_path);
+        }
+
+        closeEditModal();
+        showToast("Parça güncellendi.", "success");
+        await loadAllData(false);
+      } catch (err) {
+        showToast("Güncelleme hatası: " + (err.message || err), "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("editDeleteBtn").addEventListener("click", async () => {
+      const item = getItemById(editState.itemId);
+      if (!item) return;
+      const delBtn = document.getElementById("editDeleteBtn");
+
+      if (!editState.deleteArmed) {
+        editState.deleteArmed = true;
+        delBtn.textContent = "Emin misin? Sil";
+        delBtn.className = "btn btn-danger-solid";
+        editState.deleteTimer = setTimeout(resetDeleteArm, 4000);
         return;
       }
 
-      if (
-        SUPABASE_URL.includes("PROJE_ID") ||
-        SUPABASE_ANON_KEY.includes("BURAYA_")
-      ) {
-        log("UYARI: Önce index.html içindeki SUPABASE_URL ve SUPABASE_ANON_KEY değerlerini doldur.");
+      delBtn.disabled = true;
+      try {
+        const { error: storageError } = await sb.storage.from(BUCKET_NAME).remove([item.image_path]);
+        if (storageError) console.warn("Storage delete warning:", storageError.message);
+
+        const { error: dbError } = await sb.from(ITEMS_TABLE).delete().eq("id", item.id);
+        if (dbError) throw dbError;
+
+        signedUrlCache.delete(item.image_path);
+        for (const k of Object.keys(lockedSlots)) {
+          if (lockedSlots[k] === item.id) delete lockedSlots[k];
+        }
+        closeEditModal();
+        showToast(`"${item.name}" silindi.`);
+        await loadAllData(false);
+      } catch (err) {
+        showToast("Silinemedi: " + (err.message || err), "error");
+      } finally {
+        delBtn.disabled = false;
+      }
+    });
+
+    // History sub-tabs
+    document.getElementById("subTabWorn").addEventListener("click", () => {
+      historySubTab = "worn";
+      document.getElementById("subTabWorn").classList.add("active");
+      document.getElementById("subTabFav").classList.remove("active");
+      renderHistory();
+    });
+
+    document.getElementById("subTabFav").addEventListener("click", () => {
+      historySubTab = "fav";
+      document.getElementById("subTabFav").classList.add("active");
+      document.getElementById("subTabWorn").classList.remove("active");
+      renderHistory();
+    });
+
+    // Settings & Backup
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      updateHeaderStats();
+      document.getElementById("settingsModal").classList.remove("hidden");
+    });
+
+    document.getElementById("closeSettingsModal").addEventListener("click", () => {
+      document.getElementById("settingsModal").classList.add("hidden");
+    });
+
+    document.getElementById("syncBtn").addEventListener("click", async () => {
+      signedUrlCache.clear();
+      await loadAllData(true);
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const payload = {
+        exported_at: new Date().toISOString(),
+        wardrobe_items: items,
+        outfit_logs: logs,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `dolabim-yedek-${getLocalDateString()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("JSON yedeği indirildi.", "success");
+    });
+
+    // Close modals when tapping backdrop
+    ["editModal", "favModal", "settingsModal"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) {
+          if (id === "editModal") closeEditModal();
+          else document.getElementById(id).classList.add("hidden");
+        }
+      });
+    });
+
+    // Initialize App
+    function init() {
+      const defaultSeason = getDefaultSeason();
+      document.getElementById("genSeason").value = defaultSeason;
+      document.getElementById("genTemp").value =
+        defaultSeason === "kis" ? "soguk" : defaultSeason === "yaz" ? "sicak" : "ilik";
+
+      renderWardrobeFilters();
+      renderAddFormControls();
+
+      if (!window.supabase || typeof window.supabase.createClient !== "function") {
+        document.getElementById("loginError").textContent = "Supabase kütüphanesi yüklenemedi.";
+        return;
+      }
+
+      if (SUPABASE_ANON_KEY.includes("BURAYA_")) {
+        document.getElementById("loginError").textContent =
+          "Önce index.html içindeki SUPABASE_ANON_KEY değerini doldur.";
         return;
       }
 
@@ -626,8 +2790,7 @@
       });
 
       sb.auth.onAuthStateChange((event, session) => {
-        log(`Auth olayı: ${event}`);
-        setAuthenticatedUI(session);
+        setAuthState(session);
       });
     }
 
