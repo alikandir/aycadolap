@@ -1182,6 +1182,51 @@
       color: var(--muted);
       margin: 0;
     }
+    /* Built-in Background Remover */
+    .photo-picker.bg-active {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #ece8e0 25%, transparent 25%),
+        linear-gradient(-45deg, #ece8e0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ece8e0 75%),
+        linear-gradient(-45deg, transparent 75%, #ece8e0 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      border-style: solid;
+      border-color: var(--accent);
+    }
+
+    .photo-picker.bg-active input[type="file"] {
+      pointer-events: none;
+    }
+
+    .photo-picker.bg-active img.preview-img {
+      cursor: crosshair;
+    }
+
+    .bg-panel {
+      margin-top: 8px;
+      padding: 11px 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: auto 1fr 34px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .range-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      margin: 0;
+    }
   </style>
 </head>
 <body>
@@ -1365,6 +1410,31 @@
             <input id="addPhotoInput" type="file" accept="image/*" required />
           </div>
           <div id="addCompressInfo" class="compress-badge"></div>
+          <button id="bgRemoveBtn" type="button" class="btn btn-secondary hidden" style="width: 100%; margin-top: 8px;">
+  Arka Planı Sil (Ücretsiz)
+          </button>
+
+          <div id="bgRemovePanel" class="bg-panel hidden">
+            <div class="range-row">
+              <span style="font-weight: 600;">Hassasiyet</span>
+              <input id="bgToleranceRange" type="range" min="10" max="80" value="30" />
+              <span id="bgToleranceVal" style="text-align: right; color: var(--muted);">30</span>
+            </div>
+            <div class="btn-row" style="align-items: center; justify-content: space-between;">
+              <label class="toggle-pill" style="background: var(--surface);">
+                <input id="bgAutoCropToggle" type="checkbox" checked />
+                Kıyafeti kırp & ortala
+              </label>
+              <button id="bgPickAnotherBtn" type="button" class="tiny-btn">Başka Fotoğraf</button>
+            </div>
+            <div id="bgStatusText" class="muted-note" style="font-size: 0.77rem;">
+              Kapalı iç boşluk kaldıysa (kol altı, askı arası) görselin üstünde o bölgeye dokun.
+            </div>
+            <div class="btn-row">
+              <button id="bgUndoSeedBtn" type="button" class="btn btn-secondary btn-sm hidden" style="flex: 1;">Son Dokunuşu Geri Al</button>
+              <button id="bgResetBtn" type="button" class="btn btn-danger btn-sm" style="flex: 1;">Orijinale Dön</button>
+            </div>
+          </div>
           <button id="aiTagBtn" type="button" class="btn btn-warm hidden" style="width: 100%; margin-top: 8px;">
             AI ile Bilgileri Doldur
           </button>
@@ -3341,7 +3411,7 @@
     // Add item submit
     document.getElementById("addItemForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const file = document.getElementById("addPhotoInput").files[0];
+      const file = bgState.processedBlob || document.getElementById("addPhotoInput").files[0];
       const name = document.getElementById("addName").value.trim();
       if (!file) {
         showToast("Lütfen bir fotoğraf seç.", "error");
@@ -3665,7 +3735,7 @@
     });
 
     aiTagBtn.addEventListener("click", async () => {
-      const file = document.getElementById("addPhotoInput").files[0];
+      const file = bgState.processedBlob || document.getElementById("addPhotoInput").files[0];
       if (!file) {
         showToast("Önce bir fotoğraf seç.", "error");
         return;
@@ -3730,7 +3800,472 @@
         aiStylistBtn.textContent = "AI Stilist Yorumu Al";
       }
     });
-    
+    // Built-in Zero-Dependency Background Remover (edge-seeded flood fill + feather + auto-crop)
+    const bgState = {
+      enabled: false,
+      tolerance: 30,
+      autoCrop: true,
+      width: 0,
+      height: 0,
+      originalImageData: null,
+      processedBlob: null,
+      processedUrl: null,
+      extraSeeds: [],
+      cropMeta: null,
+      isProcessing: false,
+      pendingRerun: false,
+      debounceTimer: null,
+    };
+
+    const addPhotoZoneEl = document.getElementById("addPhotoZone");
+    const addPhotoPreviewEl = document.getElementById("addPhotoPreview");
+    const addPhotoInputEl = document.getElementById("addPhotoInput");
+    const bgRemoveBtn = document.getElementById("bgRemoveBtn");
+    const bgRemovePanel = document.getElementById("bgRemovePanel");
+    const bgToleranceRange = document.getElementById("bgToleranceRange");
+    const bgToleranceVal = document.getElementById("bgToleranceVal");
+    const bgAutoCropToggle = document.getElementById("bgAutoCropToggle");
+    const bgUndoSeedBtn = document.getElementById("bgUndoSeedBtn");
+    const bgResetBtn = document.getElementById("bgResetBtn");
+    const bgPickAnotherBtn = document.getElementById("bgPickAnotherBtn");
+    const bgStatusText = document.getElementById("bgStatusText");
+
+    function perceptualColorDist(r1, g1, b1, r2, g2, b2) {
+      const rmean = (r1 + r2) * 0.5;
+      const dr = r1 - r2;
+      const dg = g1 - g2;
+      const db = b1 - b2;
+      return Math.sqrt(
+        ((512 + rmean) * dr * dr) / 256 +
+        4 * dg * dg +
+        ((767 - rmean) * db * db) / 256
+      );
+    }
+
+    function extractBorderPalette(data, w, h) {
+      const samples = [];
+      const step = Math.max(4, Math.floor(Math.min(w, h) / 28));
+      const band = Math.min(3, Math.floor(Math.min(w, h) / 20) || 1);
+
+      function addSample(x, y) {
+        const i = (y * w + x) * 4;
+        if (data[i + 3] < 200) return;
+        samples.push([data[i], data[i + 1], data[i + 2]]);
+      }
+
+      for (let x = 0; x < w; x += step) {
+        for (let b = 0; b < band; b++) {
+          addSample(x, b);
+          addSample(x, h - 1 - b);
+        }
+      }
+      for (let y = band; y < h - band; y += step) {
+        for (let b = 0; b < band; b++) {
+          addSample(b, y);
+          addSample(w - 1 - b, y);
+        }
+      }
+
+      if (!samples.length) return [[255, 255, 255]];
+
+      const clusters = [];
+      for (const [r, g, b] of samples) {
+        let matched = null;
+        for (const c of clusters) {
+          if (perceptualColorDist(r, g, b, c.r, c.g, c.b) < 42) {
+            matched = c;
+            break;
+          }
+        }
+        if (matched) {
+          matched.count++;
+          matched.r += (r - matched.r) / matched.count;
+          matched.g += (g - matched.g) / matched.count;
+          matched.b += (b - matched.b) / matched.count;
+        } else if (clusters.length < 10) {
+          clusters.push({ r, g, b, count: 1 });
+        }
+      }
+
+      clusters.sort((a, b) => b.count - a.count);
+      const minCount = Math.max(2, Math.floor(samples.length * 0.1));
+      const dominant = clusters.filter((c) => c.count >= minCount).slice(0, 4);
+      const chosen = dominant.length ? dominant : clusters.slice(0, 2);
+      return chosen.map((c) => [Math.round(c.r), Math.round(c.g), Math.round(c.b)]);
+    }
+
+    function minDistToPalette(r, g, b, palette) {
+      let best = Infinity;
+      for (let i = 0; i < palette.length; i++) {
+        const d = perceptualColorDist(r, g, b, palette[i][0], palette[i][1], palette[i][2]);
+        if (d < best) best = d;
+      }
+      return best;
+    }
+
+    async function loadWorkingImageData(file) {
+      const url = URL.createObjectURL(file);
+      const canvas = document.createElement("canvas");
+      try {
+        const img = await loadImageEl(url);
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (!w || !h) throw new Error("Görsel boyutları okunamadı.");
+
+        if (w > MAX_IMAGE_DIM || h > MAX_IMAGE_DIM) {
+          const scale = MAX_IMAGE_DIM / Math.max(w, h);
+          w = Math.round(w * scale);
+          h = Math.round(h * scale);
+        }
+
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        bgState.width = w;
+        bgState.height = h;
+        bgState.originalImageData = ctx.getImageData(0, 0, w, h);
+      } finally {
+        URL.revokeObjectURL(url);
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+    }
+
+    async function runBgRemoval() {
+      if (!bgState.originalImageData) return;
+      if (bgState.isProcessing) {
+        bgState.pendingRerun = true;
+        return;
+      }
+      bgState.isProcessing = true;
+
+      const workCanvas = document.createElement("canvas");
+      const outCanvas = document.createElement("canvas");
+
+      try {
+        const w = bgState.width;
+        const h = bgState.height;
+        const n = w * h;
+        const src = bgState.originalImageData.data;
+        const threshold = bgState.tolerance * 2.8;
+        const palette = extractBorderPalette(src, w, h);
+
+        const isBg = new Uint8Array(n);
+        const visited = new Uint8Array(n);
+        const queue = new Int32Array(n);
+        let head = 0;
+        let tail = 0;
+
+        function trySeedBorder(x, y) {
+          const idx = y * w + x;
+          if (visited[idx]) return;
+          const p = idx * 4;
+          if (src[p + 3] < 20 || minDistToPalette(src[p], src[p + 1], src[p + 2], palette) <= threshold) {
+            visited[idx] = 1;
+            isBg[idx] = 1;
+            queue[tail++] = idx;
+          }
+        }
+
+        for (let x = 0; x < w; x++) {
+          trySeedBorder(x, 0);
+          trySeedBorder(x, h - 1);
+        }
+        for (let y = 1; y < h - 1; y++) {
+          trySeedBorder(0, y);
+          trySeedBorder(w - 1, y);
+        }
+
+        while (head < tail) {
+          const idx = queue[head++];
+          const x = idx % w;
+          const y = (idx - x) / w;
+          const neighbors = [];
+          if (x > 0) neighbors.push(idx - 1);
+          if (x < w - 1) neighbors.push(idx + 1);
+          if (y > 0) neighbors.push(idx - w);
+          if (y < h - 1) neighbors.push(idx + w);
+
+          for (let k = 0; k < neighbors.length; k++) {
+            const nb = neighbors[k];
+            if (visited[nb]) continue;
+            const p = nb * 4;
+            if (src[p + 3] < 20 || minDistToPalette(src[p], src[p + 1], src[p + 2], palette) <= threshold) {
+              visited[nb] = 1;
+              isBg[nb] = 1;
+              queue[tail++] = nb;
+            }
+          }
+        }
+
+        // Manual tap-to-erase flood fills for enclosed holes (sleeves, bag straps, etc.)
+        const extraPalette = [];
+        for (const seed of bgState.extraSeeds) {
+          extraPalette.push([seed.r, seed.g, seed.b]);
+          const seen = new Uint8Array(n);
+          let sh = 0;
+          let st = 0;
+          const startIdx = seed.y * w + seed.x;
+          if (startIdx < 0 || startIdx >= n) continue;
+          seen[startIdx] = 1;
+          isBg[startIdx] = 1;
+          queue[st++] = startIdx;
+
+          while (sh < st) {
+            const idx = queue[sh++];
+            const x = idx % w;
+            const y = (idx - x) / w;
+            const neighbors = [];
+            if (x > 0) neighbors.push(idx - 1);
+            if (x < w - 1) neighbors.push(idx + 1);
+            if (y > 0) neighbors.push(idx - w);
+            if (y < h - 1) neighbors.push(idx + w);
+
+            for (let k = 0; k < neighbors.length; k++) {
+              const nb = neighbors[k];
+              if (seen[nb]) continue;
+              const p = nb * 4;
+              if (perceptualColorDist(src[p], src[p + 1], src[p + 2], seed.r, seed.g, seed.b) <= threshold) {
+                seen[nb] = 1;
+                isBg[nb] = 1;
+                queue[st++] = nb;
+              }
+            }
+          }
+        }
+
+        const outData = new Uint8ClampedArray(src);
+        const featherPalette = extraPalette.length ? palette.concat(extraPalette) : palette;
+        let fgCount = 0;
+        let minX = w, minY = h, maxX = -1, maxY = -1;
+
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const idx = y * w + x;
+            const p = idx * 4;
+            if (isBg[idx]) {
+              outData[p + 3] = 0;
+              continue;
+            }
+
+            // Soft alpha feather along boundary pixels close to background color
+            const touchesBg =
+              (x > 0 && isBg[idx - 1]) ||
+              (x < w - 1 && isBg[idx + 1]) ||
+              (y > 0 && isBg[idx - w]) ||
+              (y < h - 1 && isBg[idx + w]);
+
+            if (touchesBg) {
+              const d = minDistToPalette(outData[p], outData[p + 1], outData[p + 2], featherPalette);
+              if (d < threshold * 1.4) {
+                const ratio = Math.max(0, Math.min(1, (d - threshold * 0.85) / (threshold * 0.55)));
+                outData[p + 3] = Math.round(outData[p + 3] * ratio);
+              }
+            }
+
+            if (outData[p + 3] >= 30) {
+              fgCount++;
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+
+        workCanvas.width = w;
+        workCanvas.height = h;
+        const wCtx = workCanvas.getContext("2d");
+        wCtx.putImageData(new ImageData(outData, w, h), 0, 0);
+
+        const tooEmpty = fgCount < n * 0.02 || maxX < minX;
+        if (bgState.autoCrop && !tooEmpty) {
+          const bw = maxX - minX + 1;
+          const bh = maxY - minY + 1;
+          const pad = Math.max(8, Math.round(Math.max(bw, bh) * 0.06));
+          outCanvas.width = bw + pad * 2;
+          outCanvas.height = bh + pad * 2;
+          const oCtx = outCanvas.getContext("2d");
+          oCtx.clearRect(0, 0, outCanvas.width, outCanvas.height);
+          oCtx.drawImage(workCanvas, minX, minY, bw, bh, pad, pad, bw, bh);
+          bgState.cropMeta = { cropX: minX, cropY: minY, cropW: bw, cropH: bh, pad, outW: outCanvas.width, outH: outCanvas.height };
+        } else {
+          outCanvas.width = w;
+          outCanvas.height = h;
+          const oCtx = outCanvas.getContext("2d");
+          oCtx.clearRect(0, 0, w, h);
+          oCtx.drawImage(workCanvas, 0, 0);
+          bgState.cropMeta = { cropX: 0, cropY: 0, cropW: w, cropH: h, pad: 0, outW: w, outH: h };
+        }
+
+        // Keep lossless PNG in memory so uploadCompressedPhoto encodes once cleanly
+        const blob = await canvasToBlob(outCanvas, "image/png");
+        if (!blob) throw new Error("Görsel oluşturulamadı.");
+
+        if (bgState.processedUrl) URL.revokeObjectURL(bgState.processedUrl);
+        bgState.processedBlob = blob;
+        bgState.processedUrl = URL.createObjectURL(blob);
+        addPhotoPreviewEl.src = bgState.processedUrl;
+        addPhotoZoneEl.classList.add("bg-active");
+        bgUndoSeedBtn.classList.toggle("hidden", bgState.extraSeeds.length === 0);
+
+        if (tooEmpty) {
+          bgStatusText.textContent = "Çok fazla alan silindi — hassasiyeti sola çek veya 'Orijinale Dön'e bas.";
+        } else {
+          const pct = Math.round(((n - fgCount) / n) * 100);
+          bgStatusText.textContent = `Arka plan temizlendi (%${pct} silindi). İç boşluk kaldıysa üstüne dokun.`;
+        }
+      } catch (err) {
+        showToast("Arka plan silinemedi: " + (err.message || err), "error");
+      } finally {
+        workCanvas.width = 0;
+        workCanvas.height = 0;
+        outCanvas.width = 0;
+        outCanvas.height = 0;
+        bgState.isProcessing = false;
+        if (bgState.pendingRerun) {
+          bgState.pendingRerun = false;
+          runBgRemoval();
+        }
+      }
+    }
+
+    function resetBgState(restoreOriginalPreview = false) {
+      clearTimeout(bgState.debounceTimer);
+      if (bgState.processedUrl) {
+        URL.revokeObjectURL(bgState.processedUrl);
+        bgState.processedUrl = null;
+      }
+      bgState.enabled = false;
+      bgState.processedBlob = null;
+      bgState.extraSeeds = [];
+      bgState.cropMeta = null;
+      addPhotoZoneEl.classList.remove("bg-active");
+      bgRemovePanel.classList.add("hidden");
+      bgUndoSeedBtn.classList.add("hidden");
+      bgRemoveBtn.textContent = "Arka Planı Sil (Ücretsiz)";
+      bgStatusText.textContent = "Kapalı iç boşluk kaldıysa (kol altı, askı arası) görselin üstünde o bölgeye dokun.";
+
+      if (restoreOriginalPreview && addState.previewUrl) {
+        addPhotoPreviewEl.src = addState.previewUrl;
+      }
+    }
+
+    addPhotoInputEl.addEventListener("change", (e) => {
+      const hasFile = Boolean(e.target.files && e.target.files[0]);
+      resetBgState(false);
+      bgState.originalImageData = null;
+      bgRemoveBtn.classList.toggle("hidden", !hasFile);
+    });
+
+    document.getElementById("addItemForm").addEventListener("reset", () => {
+      resetBgState(false);
+      bgState.originalImageData = null;
+      bgRemoveBtn.classList.add("hidden");
+      bgToleranceRange.value = "30";
+      bgToleranceVal.textContent = "30";
+      bgState.tolerance = 30;
+    });
+
+    bgRemoveBtn.addEventListener("click", async () => {
+      const file = addPhotoInputEl.files && addPhotoInputEl.files[0];
+      if (!file) {
+        showToast("Önce bir fotoğraf seç.", "error");
+        return;
+      }
+      if (bgState.enabled) {
+        bgRemovePanel.classList.toggle("hidden");
+        return;
+      }
+      bgRemoveBtn.disabled = true;
+      bgRemoveBtn.textContent = "Temizleniyor…";
+      try {
+        if (!bgState.originalImageData) {
+          await loadWorkingImageData(file);
+        }
+        bgState.enabled = true;
+        bgRemovePanel.classList.remove("hidden");
+        await runBgRemoval();
+        bgRemoveBtn.textContent = "Arka Plan Ayarlarını Göster / Gizle";
+      } catch (err) {
+        showToast("Hazırlanamadı: " + (err.message || err), "error");
+        resetBgState(true);
+      } finally {
+        bgRemoveBtn.disabled = false;
+      }
+    });
+
+    bgToleranceRange.addEventListener("input", () => {
+      bgState.tolerance = Number(bgToleranceRange.value);
+      bgToleranceVal.textContent = String(bgState.tolerance);
+      clearTimeout(bgState.debounceTimer);
+      bgState.debounceTimer = setTimeout(() => {
+        if (bgState.enabled) runBgRemoval();
+      }, 90);
+    });
+
+    bgAutoCropToggle.addEventListener("change", () => {
+      bgState.autoCrop = bgAutoCropToggle.checked;
+      if (bgState.enabled) runBgRemoval();
+    });
+
+    bgPickAnotherBtn.addEventListener("click", () => {
+      addPhotoInputEl.click();
+    });
+
+    bgUndoSeedBtn.addEventListener("click", () => {
+      if (!bgState.extraSeeds.length) return;
+      bgState.extraSeeds.pop();
+      runBgRemoval();
+    });
+
+    bgResetBtn.addEventListener("click", () => {
+      resetBgState(true);
+      showToast("Orijinal fotoğrafa dönüldü.");
+    });
+
+    // Tap inside preview image to remove enclosed interior pockets
+    addPhotoPreviewEl.addEventListener("click", (e) => {
+      if (!bgState.enabled || !bgState.cropMeta || !bgState.originalImageData) return;
+      e.stopPropagation();
+
+      const rect = addPhotoPreviewEl.getBoundingClientRect();
+      const natW = addPhotoPreviewEl.naturalWidth;
+      const natH = addPhotoPreviewEl.naturalHeight;
+      if (!natW || !natH || !rect.width || !rect.height) return;
+
+      const natRatio = natW / natH;
+      const boxRatio = rect.width / rect.height;
+      let drawW = rect.width;
+      let drawH = rect.height;
+      let offsetX = 0;
+      let offsetY = 0;
+      if (natRatio > boxRatio) {
+        drawH = rect.width / natRatio;
+        offsetY = (rect.height - drawH) * 0.5;
+      } else {
+        drawW = rect.height * natRatio;
+        offsetX = (rect.width - drawW) * 0.5;
+      }
+
+      const relX = (e.clientX - rect.left - offsetX) / drawW;
+      const relY = (e.clientY - rect.top - offsetY) / drawH;
+      if (relX < 0 || relX > 1 || relY < 0 || relY > 1) return;
+
+      const outX = relX * bgState.cropMeta.outW;
+      const outY = relY * bgState.cropMeta.outH;
+      const origX = Math.round(outX - bgState.cropMeta.pad + bgState.cropMeta.cropX);
+      const origY = Math.round(outY - bgState.cropMeta.pad + bgState.cropMeta.cropY);
+      if (origX < 0 || origX >= bgState.width || origY < 0 || origY >= bgState.height) return;
+
+      const p = (origY * bgState.width + origX) * 4;
+      const src = bgState.originalImageData.data;
+      bgState.extraSeeds.push({ x: origX, y: origY, r: src[p], g: src[p + 1], b: src[p + 2] });
+      runBgRemoval();
+    });
+
     // Initialize App
     function init() {
       const defaultSeason = getDefaultSeason();
