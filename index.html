@@ -1305,6 +1305,12 @@
 
       <div id="outfitActions" class="card hidden">
         <div id="styleNoteBox" class="style-note" style="margin-bottom: 12px;"></div>
+        <div style="margin-bottom: 12px;">
+        <button id="aiStylistBtn" type="button" class="btn btn-secondary btn-sm" style="width: 100%;">
+          AI Stilist Yorumu Al
+        </button>
+        <div id="aiStylistBox" class="style-note hidden" style="margin-top: 8px; background: var(--warm-soft); color: #693622; border-color: rgba(185, 109, 81, 0.25);"></div>
+      </div>
         <div class="btn-row">
           <button id="shuffleBtn" type="button" class="btn btn-primary" style="flex: 1.2;">Yeni Kombin</button>
           <button id="wearBtn" type="button" class="btn btn-warm" style="flex: 1;">Bugün Giydim</button>
@@ -1359,6 +1365,9 @@
             <input id="addPhotoInput" type="file" accept="image/*" required />
           </div>
           <div id="addCompressInfo" class="compress-badge"></div>
+          <button id="aiTagBtn" type="button" class="btn btn-warm hidden" style="width: 100%; margin-top: 8px;">
+            AI ile Bilgileri Doldur
+          </button>
         </div>
 
         <div>
@@ -3552,6 +3561,176 @@
       });
     });
 
+    // AI Integration (via Supabase Edge Function — API key never enters frontend)
+    const AI_FUNCTION_NAME = "dolabim-ai";
+    const AI_MAX_DIM = 640;
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const result = String(reader.result || "");
+          const idx = result.indexOf(",");
+          resolve(idx >= 0 ? result.slice(idx + 1) : result);
+        };
+        reader.onerror = () => reject(new Error("Görsel okunamadı."));
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function prepareImageForAI(file) {
+      const objectUrl = URL.createObjectURL(file);
+      const canvas = document.createElement("canvas");
+      try {
+        const img = await loadImageEl(objectUrl);
+        let width = img.naturalWidth || img.width;
+        let height = img.naturalHeight || img.height;
+        if (!width || !height) throw new Error("Görsel boyutları okunamadı.");
+
+        if (width > AI_MAX_DIM || height > AI_MAX_DIM) {
+          const scale = AI_MAX_DIM / Math.max(width, height);
+          width = Math.round(width * scale);
+          height = Math.round(height * scale);
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        // White backdrop helps vision models read dark garments with transparent PNG backgrounds
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+
+        let blob = await canvasToBlob(canvas, "image/jpeg", 0.78);
+        if (!blob) blob = await canvasToBlob(canvas, "image/webp", 0.78);
+        if (!blob) throw new Error("Görsel AI için hazırlanamadı.");
+
+        const imageBase64 = await blobToBase64(blob);
+        return { imageBase64, mimeType: blob.type };
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+    }
+
+    async function invokeDolabimAI(payload) {
+      const { data, error } = await sb.functions.invoke(AI_FUNCTION_NAME, { body: payload });
+      if (error) {
+        let msg = error.message || "AI isteği başarısız oldu.";
+        if (error.context && typeof error.context.json === "function") {
+          const errJson = await error.context.json().catch(() => null);
+          if (errJson?.error) msg = errJson.error;
+        }
+        throw new Error(msg);
+      }
+      if (data?.error) throw new Error(data.error);
+      return data;
+    }
+
+    const aiTagBtn = document.getElementById("aiTagBtn");
+    const aiStylistBtn = document.getElementById("aiStylistBtn");
+    const aiStylistBox = document.getElementById("aiStylistBox");
+
+    function clearAiStylistBox() {
+      if (aiStylistBox) {
+        aiStylistBox.textContent = "";
+        aiStylistBox.classList.add("hidden");
+      }
+    }
+
+    // Clear old AI commentary whenever a new outfit is generated or a slot changes
+    const _baseGenerateOutfit = generateOutfit;
+    generateOutfit = function () {
+      clearAiStylistBox();
+      return _baseGenerateOutfit();
+    };
+
+    const _baseSwapSingleSlot = swapSingleSlot;
+    swapSingleSlot = function (slotKey) {
+      clearAiStylistBox();
+      return _baseSwapSingleSlot(slotKey);
+    };
+
+    document.getElementById("addPhotoInput").addEventListener("change", (e) => {
+      const hasFile = Boolean(e.target.files && e.target.files[0]);
+      aiTagBtn.classList.toggle("hidden", !hasFile);
+      aiTagBtn.textContent = "AI ile Bilgileri Doldur";
+    });
+
+    document.getElementById("addItemForm").addEventListener("reset", () => {
+      aiTagBtn.classList.add("hidden");
+      aiTagBtn.disabled = false;
+      aiTagBtn.textContent = "AI ile Bilgileri Doldur";
+    });
+
+    aiTagBtn.addEventListener("click", async () => {
+      const file = document.getElementById("addPhotoInput").files[0];
+      if (!file) {
+        showToast("Önce bir fotoğraf seç.", "error");
+        return;
+      }
+      aiTagBtn.disabled = true;
+      aiTagBtn.textContent = "AI inceliyor…";
+      try {
+        const prepared = await prepareImageForAI(file);
+        const result = await invokeDolabimAI({ mode: "tag", ...prepared });
+        const item = result.item;
+        if (!item) throw new Error("Geçerli yanıt alınamadı.");
+
+        document.getElementById("addName").value = item.name;
+        addState.category = item.category;
+        addState.color = item.color;
+        addState.warmth = item.warmth;
+        addState.seasons = [...item.seasons];
+        addState.occasions = [...item.occasions];
+        renderAddFormControls();
+
+        showToast("Bilgiler dolduruldu — kontrol edip kaydet!", "success");
+        aiTagBtn.textContent = "Tekrar Analiz Et";
+      } catch (err) {
+        showToast("AI hatası: " + (err.message || err), "error");
+        aiTagBtn.textContent = "AI ile Bilgileri Doldur";
+      } finally {
+        aiTagBtn.disabled = false;
+      }
+    });
+
+    aiStylistBtn.addEventListener("click", async () => {
+      const selected = SLOT_ORDER.map((k) => currentOutfit[k]).filter(Boolean);
+      if (!selected.length) return;
+
+      aiStylistBtn.disabled = true;
+      aiStylistBtn.textContent = "Yorum hazırlanıyor…";
+      try {
+        const occVal = document.getElementById("genOccasion").value;
+        const occasion = occVal !== "tumu" && OCCASION_MAP[occVal] ? OCCASION_MAP[occVal].label : "Genel günlük";
+        const weather = currentWeather
+          ? `${selectedCity.name}, ${Math.round(currentWeather.temp)}°C (hissedilen ${Math.round(currentWeather.apparent)}°C), ${describeWmoCode(currentWeather.code).label}, rüzgar ${Math.round(currentWeather.wind)} km/sa`
+          : document.getElementById("genTemp").options[document.getElementById("genTemp").selectedIndex].text;
+
+        const result = await invokeDolabimAI({
+          mode: "stylist",
+          occasion,
+          weather,
+          items: selected.map((i) => ({
+            category: CAT_MAP[i.category] ? CAT_MAP[i.category].label : i.category,
+            name: i.name,
+            color: COLOR_MAP[i.color] ? COLOR_MAP[i.color].label : i.color,
+            warmth: WARMTH_MAP[i.warmth] ? WARMTH_MAP[i.warmth].label : "Orta",
+          })),
+        });
+
+        aiStylistBox.textContent = result.comment;
+        aiStylistBox.classList.remove("hidden");
+      } catch (err) {
+        showToast("AI yorumu alınamadı: " + (err.message || err), "error");
+      } finally {
+        aiStylistBtn.disabled = false;
+        aiStylistBtn.textContent = "AI Stilist Yorumu Al";
+      }
+    });
+    
     // Initialize App
     function init() {
       const defaultSeason = getDefaultSeason();
