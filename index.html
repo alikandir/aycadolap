@@ -15,6 +15,7 @@
       --bg: #f8f5f0;
       --surface: #ffffff;
       --surface-soft: #f2ede5;
+      --board: #fdfbf7;
       --text: #231f1b;
       --muted: #756c63;
       --border: #e5ddd1;
@@ -94,7 +95,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 6px 2px 16px;
+      padding: 6px 2px 14px;
     }
 
     .topbar-title {
@@ -124,6 +125,7 @@
       cursor: pointer;
       padding: 0;
       flex-shrink: 0;
+      font-size: 1rem;
     }
 
     .icon-btn:active { transform: scale(0.95); }
@@ -133,13 +135,13 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 15px;
       box-shadow: 0 2px 10px rgba(35, 31, 27, 0.03);
     }
 
     .stack {
       display: grid;
-      gap: 14px;
+      gap: 12px;
     }
 
     .section-label {
@@ -149,6 +151,88 @@
       color: var(--muted);
       font-weight: 700;
       margin: 0 0 8px;
+    }
+
+    /* Weather Bar */
+    .weather-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f1f5f3 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .weather-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .weather-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .weather-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .weather-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .weather-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .weather-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tiny-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .tiny-btn.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(47, 93, 80, 0.25);
+    }
+
+    .weather-tip {
+      font-size: 0.8rem;
+      color: #204238;
+      background: rgba(230, 239, 236, 0.75);
+      border-radius: 10px;
+      padding: 7px 10px;
     }
 
     /* Form Controls */
@@ -202,32 +286,12 @@
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
+    .btn-primary { background: var(--accent); color: #ffffff; }
     .btn-primary:hover { background: var(--accent-hover); }
-
-    .btn-secondary {
-      background: var(--surface-soft);
-      color: var(--text);
-    }
-
-    .btn-warm {
-      background: var(--warm-soft);
-      color: var(--warm);
-    }
-
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    .btn-danger-solid {
-      background: var(--danger);
-      color: #ffffff;
-    }
+    .btn-secondary { background: var(--surface-soft); color: var(--text); }
+    .btn-warm { background: var(--warm-soft); color: var(--warm); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-danger-solid { background: var(--danger); color: #ffffff; }
 
     .btn-sm {
       padding: 8px 12px;
@@ -285,7 +349,7 @@
       border-color: var(--text);
     }
 
-    /* Outfit Generator View */
+    /* Outfit Controls */
     .filter-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -300,12 +364,12 @@
 
     .filter-field label {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .filter-field select {
@@ -316,10 +380,11 @@
 
     .toggle-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       margin-top: 10px;
       align-items: center;
+      justify-content: space-between;
     }
 
     .toggle-pill {
@@ -342,10 +407,22 @@
       height: 15px;
     }
 
+    /* Image Fit Modes (for transparent cutouts vs full photos) */
+    .fit-contain .media-img {
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .fit-cover .media-img {
+      object-fit: cover;
+      padding: 0;
+    }
+
+    /* Outfit Card Grid View */
     .outfit-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 11px;
     }
 
     @media (min-width: 600px) {
@@ -380,17 +457,16 @@
     .slot-media img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: block;
     }
 
     .slot-badge {
       position: absolute;
-      top: 8px;
-      left: 8px;
+      top: 7px;
+      left: 7px;
       background: rgba(255, 255, 255, 0.92);
       color: var(--text);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: var(--radius-pill);
@@ -407,7 +483,7 @@
     }
 
     .slot-name {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
@@ -417,8 +493,8 @@
     .slot-meta {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
+      gap: 5px;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
@@ -435,7 +511,7 @@
       color: var(--text);
       border-radius: 8px;
       padding: 6px 4px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
@@ -447,12 +523,149 @@
       color: var(--accent);
     }
 
+    /* Editorial Collage Board View */
+    .collage-board {
+      background: var(--board);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 12px;
+    }
+
+    .collage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px solid rgba(229, 221, 209, 0.8);
+      padding-bottom: 8px;
+    }
+
+    .collage-date {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .collage-tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .collage-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .collage-tile {
+      position: relative;
+      background: var(--surface-soft);
+      border: 1px solid rgba(229, 221, 209, 0.9);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .collage-tile.locked {
+      border: 2px solid var(--accent);
+    }
+
+    .collage-tile.span-6 { grid-column: span 6; aspect-ratio: 4 / 3; }
+    .collage-tile.span-3 { grid-column: span 3; aspect-ratio: 4 / 5; }
+    .collage-tile.span-3.compact { aspect-ratio: 5 / 4; }
+    .collage-tile.span-2 { grid-column: span 2; aspect-ratio: 3 / 4; }
+
+    .collage-tile img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .collage-cat {
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      max-width: calc(100% - 12px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    .collage-tools {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      display: flex;
+      gap: 4px;
+    }
+
+    .tile-icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(35, 31, 27, 0.12);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .tile-icon-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .collage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
+    .palette-strip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .palette-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 0 1px rgba(35, 31, 27, 0.22);
+    }
+
     .style-note {
       background: var(--accent-soft);
       color: #204238;
       border-radius: var(--radius-md);
-      padding: 11px 13px;
-      font-size: 0.86rem;
+      padding: 10px 12px;
+      font-size: 0.85rem;
       line-height: 1.45;
       border: 1px solid rgba(47, 93, 80, 0.14);
     }
@@ -479,11 +692,25 @@
       font-size: 0.9rem;
     }
 
+    /* Laundry Banner */
+    .laundry-banner {
+      background: var(--warm-soft);
+      border: 1px solid rgba(185, 109, 81, 0.28);
+      border-radius: 14px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: #7c3f28;
+    }
+
     /* Wardrobe Grid */
     .wardrobe-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 11px;
     }
 
     @media (min-width: 580px) {
@@ -504,7 +731,7 @@
       padding: 0;
       font-family: inherit;
       color: inherit;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      transition: transform 0.12s ease;
     }
 
     .item-card:active { transform: scale(0.98); }
@@ -521,7 +748,6 @@
     .item-media img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: block;
     }
 
@@ -658,7 +884,7 @@
       margin-top: 6px;
     }
 
-    /* History Cards */
+    /* History Cards & Insights */
     .log-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -675,16 +901,8 @@
       gap: 8px;
     }
 
-    .log-title {
-      font-weight: 600;
-      font-size: 0.94rem;
-    }
-
-    .log-date {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .log-title { font-weight: 600; font-size: 0.94rem; }
+    .log-date { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 
     .log-thumbs {
       display: flex;
@@ -705,7 +923,6 @@
       width: 68px;
       height: 82px;
       border-radius: 9px;
-      object-fit: cover;
       background: var(--surface-soft);
       border: 1px solid var(--border);
       display: flex;
@@ -723,6 +940,68 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .insight-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 12px;
+      background: #fcfaf7;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .insight-thumb {
+      width: 46px;
+      height: 54px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .insight-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .cat-bar-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 28px;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .cat-bar-track {
+      height: 9px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+    }
+
+    /* City Search Results */
+    .city-result-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: #fcfaf7;
+      border-radius: 11px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      font-size: 0.9rem;
     }
 
     /* Bottom Navigation */
@@ -781,9 +1060,7 @@
     }
 
     @media (min-width: 600px) {
-      .modal-backdrop {
-        align-items: center;
-      }
+      .modal-backdrop { align-items: center; }
     }
 
     .modal-sheet {
@@ -817,7 +1094,6 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
     }
 
     .stat-box {
@@ -833,10 +1109,7 @@
       color: var(--text);
     }
 
-    .stat-lbl {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); }
 
     /* Toast */
     .toast {
@@ -863,11 +1136,15 @@
     /* Sub-tabs */
     .segmented {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
       background: var(--surface-soft);
       padding: 4px;
       border-radius: 12px;
       gap: 4px;
+    }
+
+    .segmented.three {
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .seg-btn {
@@ -876,7 +1153,7 @@
       color: var(--muted);
       padding: 8px;
       border-radius: 9px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
@@ -929,7 +1206,7 @@
   </div>
 
   <!-- Main App View -->
-  <div id="appView" class="app-shell hidden">
+  <div id="appView" class="app-shell fit-contain hidden">
     <header class="topbar">
       <div>
         <h1 class="topbar-title">Dolabım</h1>
@@ -945,6 +1222,28 @@
 
     <!-- Tab: Outfit Generator -->
     <section id="tabKombin" class="stack">
+      <!-- Live Weather Widget -->
+      <div id="weatherBar" class="weather-card">
+        <div class="weather-top">
+          <div class="weather-main">
+            <div id="weatherIcon" class="weather-icon">☁️</div>
+            <div style="min-width: 0;">
+              <div id="weatherTitle" class="weather-title">Hava durumu yükleniyor…</div>
+              <div id="weatherSub" class="weather-sub">Eskişehir</div>
+            </div>
+          </div>
+          <div class="weather-actions">
+            <button id="weatherCityBtn" type="button" class="tiny-btn">Şehir</button>
+            <button id="weatherRefreshBtn" type="button" class="tiny-btn" title="Yenile">↻</button>
+          </div>
+        </div>
+        <div id="weatherTip" class="weather-tip hidden"></div>
+        <div id="weatherApplyRow" class="hidden" style="display: flex; justify-content: flex-end;">
+          <button id="weatherApplyBtn" type="button" class="tiny-btn accent">Havaya göre filtreleri ayarla</button>
+        </div>
+      </div>
+
+      <!-- Generator Controls -->
       <div class="card">
         <div class="filter-grid">
           <div class="filter-field">
@@ -981,17 +1280,25 @@
           <div class="chip-row" id="modeChips">
             <button type="button" class="chip chip-soft active" data-mode="ust_alt">Üst + Alt</button>
             <button type="button" class="chip chip-soft" data-mode="elbise">Elbise</button>
-            <button type="button" class="chip chip-soft" data-mode="oto">Otomatik</button>
+            <button type="button" class="chip chip-soft" data-mode="oto">Oto</button>
           </div>
-          <label class="toggle-pill">
-            <input id="includeOuterToggle" type="checkbox" checked />
-            Dış giyim
-          </label>
-          <label class="toggle-pill">
-            <input id="includeAccToggle" type="checkbox" checked />
-            Aksesuar
-          </label>
+          <div class="chip-row">
+            <label class="toggle-pill">
+              <input id="includeOuterToggle" type="checkbox" checked />
+              Dış giyim
+            </label>
+            <label class="toggle-pill">
+              <input id="includeAccToggle" type="checkbox" checked />
+              Aksesuar
+            </label>
+          </div>
         </div>
+      </div>
+
+      <!-- Collage vs Cards View Switch -->
+      <div class="segmented" style="max-width: 240px;">
+        <button id="viewModeCollage" type="button" class="seg-btn active">Kolaj Panosu</button>
+        <button id="viewModeCards" type="button" class="seg-btn">Kartlar</button>
       </div>
 
       <div id="outfitContainer" class="stack"></div>
@@ -1029,6 +1336,11 @@
         </div>
       </div>
 
+      <div id="laundryBanner" class="laundry-banner hidden">
+        <span id="laundryBannerText"></span>
+        <button id="markAllCleanBtn" type="button" class="btn btn-warm btn-sm" style="background: #ffffff; color: #7c3f28;">Tümünü Temiz Yap</button>
+      </div>
+
       <div id="wardrobeCount" class="muted-note" style="padding: 0 2px;"></div>
       <div id="wardrobeGrid" class="wardrobe-grid"></div>
     </section>
@@ -1042,7 +1354,7 @@
             <img id="addPhotoPreview" class="preview-img hidden" alt="Seçilen kıyafet önizlemesi" />
             <div id="addPhotoPlaceholder">
               <div style="font-weight: 600; margin-bottom: 4px;">Fotoğraf seç veya çek</div>
-              <div class="muted-note">Düz zemin veya askıda çekersen kombin daha şık görünür</div>
+              <div class="muted-note">Şeffaf arka planlı WebP/PNG görseller otomatik korunur</div>
             </div>
             <input id="addPhotoInput" type="file" accept="image/*" required />
           </div>
@@ -1083,11 +1395,12 @@
       </form>
     </section>
 
-    <!-- Tab: History & Favorites -->
+    <!-- Tab: History, Favorites & Insights -->
     <section id="tabGecmis" class="stack hidden">
-      <div class="segmented">
+      <div class="segmented three">
         <button id="subTabWorn" type="button" class="seg-btn active">Giydiklerim</button>
         <button id="subTabFav" type="button" class="seg-btn">Favoriler</button>
+        <button id="subTabStats" type="button" class="seg-btn">Özet</button>
       </div>
       <div id="historyList" class="stack"></div>
     </section>
@@ -1157,7 +1470,7 @@
           </div>
           <label class="toggle-pill" style="background: var(--surface);">
             <input id="editIsClean" type="checkbox" />
-            Temiz (kullanıma hazır)
+            Temiz (hazır)
           </label>
         </div>
 
@@ -1214,6 +1527,33 @@
     </div>
   </div>
 
+  <!-- City Selection Modal -->
+  <div id="cityModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cityModalTitle">
+    <div class="modal-sheet stack">
+      <div class="modal-header" style="margin-bottom: 2px;">
+        <h2 id="cityModalTitle" class="modal-title">Hava Durumu Şehri</h2>
+        <button id="closeCityModal" type="button" class="icon-btn" aria-label="Kapat">✕</button>
+      </div>
+
+      <div>
+        <p class="section-label">Hızlı Seçim</p>
+        <div id="cityPresetChips" class="chip-row"></div>
+      </div>
+
+      <button id="useGeoBtn" type="button" class="btn btn-secondary" style="width: 100%;">Konumumu Kullan (GPS)</button>
+
+      <form id="citySearchForm" class="stack" style="gap: 8px;">
+        <label class="field-label" for="citySearchInput" style="margin: 0;">Başka şehir ara</label>
+        <div class="btn-row">
+          <input id="citySearchInput" type="text" placeholder="Örn: Bursa, Antalya…" style="flex: 1;" required />
+          <button id="citySearchBtn" type="submit" class="btn btn-primary">Ara</button>
+        </div>
+      </form>
+
+      <div id="citySearchResults" class="stack" style="gap: 6px;"></div>
+    </div>
+  </div>
+
   <!-- Settings & Backup Modal -->
   <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal-sheet stack">
@@ -1239,6 +1579,15 @@
         </div>
       </div>
 
+      <div>
+        <p class="section-label">Görsel Çerçevesi</p>
+        <div class="segmented">
+          <button id="fitModeContain" type="button" class="seg-btn active">Tam parça</button>
+          <button id="fitModeCover" type="button" class="seg-btn">Kırparak doldur</button>
+        </div>
+        <p class="muted-note" style="margin-top: 6px;">Arka planı silinmiş fotoğraflarda "Tam parça" daha derli toplu görünür.</p>
+      </div>
+
       <button id="syncBtn" type="button" class="btn btn-secondary" style="width: 100%;">Verileri Yenile</button>
       <button id="exportJsonBtn" type="button" class="btn btn-primary" style="width: 100%;">Yedeği JSON Olarak İndir</button>
       <p class="muted-note">Supabase ücretsiz planı otomatik yedek almadığı için ayda bir bu dosyayı indirip saklamak iyi bir alışkanlıktır.</p>
@@ -1259,6 +1608,21 @@
     const LOGS_TABLE = "outfit_logs";
     const MAX_IMAGE_DIM = 900;
     const SIGNED_URL_TTL = 3600;
+    const WEATHER_CACHE_TTL_MS = 30 * 60 * 1000;
+
+    const PRESET_CITIES = [
+      { name: "Eskişehir", admin: "Türkiye", lat: 39.7767, lon: 30.5206 },
+      { name: "Ankara", admin: "Türkiye", lat: 39.9334, lon: 32.8597 },
+      { name: "İstanbul", admin: "Türkiye", lat: 41.0082, lon: 28.9784 },
+      { name: "İzmir", admin: "Türkiye", lat: 38.4237, lon: 27.1428 },
+    ];
+
+    const STORAGE_KEYS = {
+      city: "dolabim_city_v2",
+      weather: "dolabim_weather_v2",
+      outfitView: "dolabim_outfit_view_v2",
+      imgFit: "dolabim_img_fit_v2",
+    };
 
     const CATEGORIES = [
       { key: "ust", label: "Üst Giyim", short: "Üst" },
@@ -1337,9 +1701,26 @@
 
     const CAT_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.key, c]));
     const COLOR_MAP = Object.fromEntries(COLORS.map((c) => [c.key, c]));
-    const SEASON_MAP = Object.fromEntries(SEASONS.map((s) => [s.key, s]));
     const OCCASION_MAP = Object.fromEntries(OCCASIONS.map((o) => [o.key, o]));
     const WARMTH_MAP = Object.fromEntries(WARMTH_LEVELS.map((w) => [w.key, w]));
+
+    // Safe localStorage helpers
+    function readPref(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function writePref(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // Ignore storage errors (private browsing)
+      }
+    }
 
     // App State
     let sb = null;
@@ -1347,48 +1728,35 @@
     let loadedUserId = null;
     let items = [];
     let logs = [];
-    let signedUrlCache = new Map(); // path -> { url, expiresAt }
+    let signedUrlCache = new Map();
     let activeTab = "kombin";
-    let historySubTab = "worn";
+    let historySubTab = "worn"; // 'worn' | 'fav' | 'stats'
     let wardrobeCategoryFilter = "tumu";
     let outfitMode = "ust_alt"; // 'ust_alt' | 'elbise' | 'oto'
-    let lockedSlots = {}; // slotKey -> itemId
+    let outfitViewMode = readPref(STORAGE_KEYS.outfitView, "collage"); // 'collage' | 'cards'
+    let imgFitMode = readPref(STORAGE_KEYS.imgFit, "contain"); // 'contain' | 'cover'
+    let selectedCity = readPref(STORAGE_KEYS.city, PRESET_CITIES[0]);
+    let currentWeather = null;
+    let weatherAppliedOnce = false;
+    let lockedSlots = {};
     let currentOutfit = {
-      elbise: null,
-      ust: null,
-      alt: null,
-      dis_giyim: null,
-      ayakkabi: null,
-      canta_aksesuar: null,
-      styleNote: "",
+      elbise: null, ust: null, alt: null, dis_giyim: null, ayakkabi: null, canta_aksesuar: null, styleNote: "",
     };
 
-    // Add form state
     let addState = {
-      category: "ust",
-      color: "beyaz",
-      warmth: 2,
+      category: "ust", color: "beyaz", warmth: 2,
       seasons: ["ilkbahar", "yaz", "sonbahar", "kis"],
-      occasions: ["gunluk"],
-      previewUrl: null,
+      occasions: ["gunluk"], previewUrl: null,
     };
 
-    // Edit modal state
     let editState = {
-      itemId: null,
-      category: "ust",
-      color: "beyaz",
-      warmth: 2,
-      seasons: [],
-      occasions: [],
-      previewUrl: null,
-      deleteArmed: false,
-      deleteTimer: null,
+      itemId: null, category: "ust", color: "beyaz", warmth: 2,
+      seasons: [], occasions: [], previewUrl: null, deleteArmed: false, deleteTimer: null,
     };
 
     let toastTimer = null;
 
-    // Helpers
+    // DOM & Format Helpers
     function el(tag, className, text) {
       const node = document.createElement(tag);
       if (className) node.className = className;
@@ -1401,9 +1769,7 @@
       toast.textContent = message;
       toast.className = "toast" + (type ? " " + type : "");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-      }, 2800);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 2800);
     }
 
     function generateId() {
@@ -1421,7 +1787,7 @@
     }
 
     function getDefaultSeason() {
-      const month = new Date().getMonth(); // 0-11
+      const month = new Date().getMonth();
       if (month === 11 || month <= 1) return "kis";
       if (month >= 2 && month <= 4) return "ilkbahar";
       if (month >= 5 && month <= 7) return "yaz";
@@ -1456,11 +1822,178 @@
 
     function getSignedUrl(path) {
       const cached = signedUrlCache.get(path);
-      if (!cached) return null;
-      if (cached.expiresAt < Date.now() + 60000) return null;
+      if (!cached || cached.expiresAt < Date.now() + 60000) return null;
       return cached.url;
     }
 
+    // Weather Logic (Open-Meteo, free & keyless)
+    function describeWmoCode(code) {
+      if (code === 0) return { icon: "☀️", label: "Açık" };
+      if (code === 1 || code === 2) return { icon: "⛅", label: "Parçalı bulutlu" };
+      if (code === 3) return { icon: "☁️", label: "Kapalı" };
+      if (code === 45 || code === 48) return { icon: "🌫️", label: "Sisli" };
+      if ([51, 53, 55, 56, 57].includes(code)) return { icon: "🌦️", label: "Çiseleme" };
+      if ([61, 63, 65, 66, 67].includes(code)) return { icon: "🌧️", label: "Yağmurlu" };
+      if ([71, 73, 75, 77, 85, 86].includes(code)) return { icon: "❄️", label: "Karlı" };
+      if ([80, 81, 82].includes(code)) return { icon: "🌧️", label: "Sağanak" };
+      if ([95, 96, 99].includes(code)) return { icon: "⛈️", label: "Fırtınalı" };
+      return { icon: "🌤️", label: "Değişken" };
+    }
+
+    function getWeatherRecommendation(w) {
+      const eff = w.apparent;
+      const month = new Date().getMonth();
+      let tempBucket = "ilik";
+      let season = getDefaultSeason();
+      let includeOuter = false;
+
+      if (eff <= 11) {
+        tempBucket = "soguk";
+        includeOuter = true;
+        season = eff <= 7 ? "kis" : (month >= 2 && month <= 5 ? "ilkbahar" : "sonbahar");
+      } else if (eff <= 21) {
+        tempBucket = "ilik";
+        includeOuter = eff <= 17;
+        season = month >= 2 && month <= 5 ? "ilkbahar" : "sonbahar";
+      } else {
+        tempBucket = "sicak";
+        includeOuter = false;
+        season = "yaz";
+      }
+
+      const tips = [];
+      if ([71, 73, 75, 77, 85, 86].includes(w.code) || eff <= 2) {
+        tips.push("Katmanlı giy; kalın dış giyim ve bot önerilir.");
+      } else if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(w.code) || w.precipProb >= 45) {
+        tips.push(`Yağış ihtimali %${w.precipProb} — suya dayanıklı ayakkabı ve dış katman iyi olur.`);
+      }
+      if (w.wind >= 22) {
+        tips.push("Rüzgar belirgin; rüzgar kesen ceket/kaban ve atkı rahat ettirir.");
+      }
+      if (w.max - w.min >= 11) {
+        tips.push("Gün içi sıcaklık farkı yüksek; çıkarılabilir katmanlı kombin seç.");
+      }
+      if (!tips.length) {
+        if (eff <= 11) tips.push("Serin hava — dış giyim açık bırakıldı.");
+        else if (eff <= 21) tips.push("Ilık ve dengeli hava — hafif katmanlar yeterli.");
+        else tips.push("Sıcak hava — ince ve nefes alan parçalar öne çıkarıldı.");
+      }
+
+      return { tempBucket, season, includeOuter, tip: tips.join(" ") };
+    }
+
+    function renderWeather() {
+      const iconEl = document.getElementById("weatherIcon");
+      const titleEl = document.getElementById("weatherTitle");
+      const subEl = document.getElementById("weatherSub");
+      const tipEl = document.getElementById("weatherTip");
+      const applyRow = document.getElementById("weatherApplyRow");
+
+      if (!currentWeather) {
+        iconEl.textContent = "☁️";
+        titleEl.textContent = "Hava durumu alınamadı";
+        subEl.textContent = `${selectedCity.name} · Manuel filtreler aktif`;
+        tipEl.classList.add("hidden");
+        applyRow.classList.add("hidden");
+        return;
+      }
+
+      const desc = describeWmoCode(currentWeather.code);
+      const rec = getWeatherRecommendation(currentWeather);
+      iconEl.textContent = desc.icon;
+      titleEl.textContent = `${selectedCity.name} · ${Math.round(currentWeather.temp)}°C (${desc.label})`;
+      subEl.textContent = `Hissedilen ${Math.round(currentWeather.apparent)}° · En düşük/yüksek ${Math.round(currentWeather.min)}°/${Math.round(currentWeather.max)}° · Rüzgar ${Math.round(currentWeather.wind)} km/sa`;
+      tipEl.textContent = rec.tip;
+      tipEl.classList.remove("hidden");
+      applyRow.classList.remove("hidden");
+    }
+
+    function applyWeatherToFilters(shouldShuffle = true) {
+      if (!currentWeather) return;
+      const rec = getWeatherRecommendation(currentWeather);
+      document.getElementById("genSeason").value = rec.season;
+      document.getElementById("genTemp").value = rec.tempBucket;
+      document.getElementById("includeOuterToggle").checked = rec.includeOuter;
+      if (shouldShuffle && items.length) {
+        generateOutfit();
+      }
+    }
+
+    async function fetchWeather(forceRefresh = false, autoApplyAfter = false) {
+      const cacheKey = `${selectedCity.lat.toFixed(3)},${selectedCity.lon.toFixed(3)}`;
+      const cached = readPref(STORAGE_KEYS.weather, null);
+      if (
+        !forceRefresh &&
+        cached &&
+        cached.key === cacheKey &&
+        Date.now() - cached.fetchedAt < WEATHER_CACHE_TTL_MS
+      ) {
+        currentWeather = cached.data;
+        renderWeather();
+        if (autoApplyAfter || !weatherAppliedOnce) {
+          weatherAppliedOnce = true;
+          applyWeatherToFilters(autoApplyAfter);
+        }
+        return;
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      try {
+        const url =
+          `https://api.open-meteo.com/v1/forecast?latitude=${selectedCity.lat}&longitude=${selectedCity.lon}` +
+          `&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m` +
+          `&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1`;
+
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const cur = json.current || {};
+        const daily = json.daily || {};
+
+        currentWeather = {
+          temp: Number(cur.temperature_2m ?? 15),
+          apparent: Number(cur.apparent_temperature ?? cur.temperature_2m ?? 15),
+          code: Number(cur.weather_code ?? 0),
+          wind: Number(cur.wind_speed_10m ?? 0),
+          min: Number((daily.temperature_2m_min && daily.temperature_2m_min[0]) ?? cur.temperature_2m ?? 10),
+          max: Number((daily.temperature_2m_max && daily.temperature_2m_max[0]) ?? cur.temperature_2m ?? 18),
+          precipProb: Number((daily.precipitation_probability_max && daily.precipitation_probability_max[0]) ?? 0),
+        };
+
+        writePref(STORAGE_KEYS.weather, { key: cacheKey, fetchedAt: Date.now(), data: currentWeather });
+        renderWeather();
+        if (autoApplyAfter || !weatherAppliedOnce) {
+          weatherAppliedOnce = true;
+          applyWeatherToFilters(autoApplyAfter);
+        }
+      } catch {
+        currentWeather = null;
+        renderWeather();
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    function renderCityPresets() {
+      const box = document.getElementById("cityPresetChips");
+      box.innerHTML = "";
+      for (const city of PRESET_CITIES) {
+        const active = city.name === selectedCity.name;
+        const btn = el("button", "chip" + (active ? " active" : ""), city.name);
+        btn.type = "button";
+        btn.addEventListener("click", () => {
+          selectedCity = city;
+          writePref(STORAGE_KEYS.city, city);
+          document.getElementById("cityModal").classList.add("hidden");
+          fetchWeather(true, true);
+          showToast(`${city.name} hava durumu uygulanıyor…`);
+        });
+        box.appendChild(btn);
+      }
+    }
+
+    // Image Compression (preserves PNG/WebP transparency for background-removed cutouts)
     function loadImageEl(url) {
       return new Promise((resolve, reject) => {
         const img = new Image();
@@ -1474,7 +2007,19 @@
       return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), mime, quality));
     }
 
-    // In-browser compression with WebP -> JPEG fallback for iOS Safari
+    function hasCanvasTransparency(ctx, width, height) {
+      try {
+        const data = ctx.getImageData(0, 0, width, height).data;
+        const step = Math.max(4, Math.floor((width * height) / 4000) * 4);
+        for (let i = 3; i < data.length; i += step) {
+          if (data[i] < 245) return true;
+        }
+      } catch {
+        return false;
+      }
+      return false;
+    }
+
     async function compressImage(file) {
       const objectUrl = URL.createObjectURL(file);
       const canvas = document.createElement("canvas");
@@ -1493,17 +2038,27 @@
         canvas.width = width;
         canvas.height = height;
         const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, width, height);
+        ctx.clearRect(0, 0, width, height);
         ctx.drawImage(img, 0, 0, width, height);
 
-        let blob = await canvasToBlob(canvas, "image/webp", 0.8);
+        let blob = await canvasToBlob(canvas, "image/webp", 0.82);
+
         if (!blob || blob.type !== "image/webp") {
-          blob = await canvasToBlob(canvas, "image/jpeg", 0.82);
+          const mayHaveAlpha = file.type === "image/png" || file.type === "image/webp";
+          if (mayHaveAlpha && hasCanvasTransparency(ctx, width, height)) {
+            blob = await canvasToBlob(canvas, "image/png");
+          } else {
+            ctx.globalCompositeOperation = "destination-over";
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, width, height);
+            ctx.globalCompositeOperation = "source-over";
+            blob = await canvasToBlob(canvas, "image/jpeg", 0.82);
+          }
         }
+
         if (!blob) throw new Error("Görsel sıkıştırılamadı.");
 
-        const ext = blob.type === "image/webp" ? "webp" : "jpg";
+        const ext = blob.type === "image/webp" ? "webp" : (blob.type === "image/png" ? "png" : "jpg");
         return { blob, ext, width, height };
       } finally {
         URL.revokeObjectURL(objectUrl);
@@ -1512,6 +2067,7 @@
       }
     }
 
+    // Color Harmony & Outfit Engine
     function makePairKey(a, b) {
       return a < b ? `${a}|${b}` : `${b}|${a}`;
     }
@@ -1533,7 +2089,6 @@
         return 7;
       }
       if ((metaA && metaA.neutral) || (metaB && metaB.neutral)) {
-        if (colorA === "desenli" || colorB === "desenli") return 7;
         return 6;
       }
       return -2;
@@ -1587,7 +2142,6 @@
       if (!scoredList.length) return null;
       scoredList.sort((a, b) => b.score - a.score);
       const pool = scoredList.slice(0, Math.min(topN, scoredList.length));
-      // Mild jitter-weighted choice keeps recommendations fresh and well-paired
       const minScore = pool[pool.length - 1].score;
       const weights = pool.map((p) => Math.max(1, p.score - minScore + 2));
       const total = weights.reduce((s, w) => s + w, 0);
@@ -1630,11 +2184,9 @@
           selected.slice(i + 1).some((b) => CLASSIC_PAIRS.has(makePairKey(a.color, b.color)))
         );
         const colorLabels = colors.slice(0, 3).map((c) => (COLOR_MAP[c] ? COLOR_MAP[c].label.toLowerCase() : c));
-        if (hasTonal) {
-          notes.push(`Tonal uyum: ${colorLabels.join(" + ")}`);
-        } else if (hasClassic) {
-          notes.push(`Klasik kontrast: ${colorLabels.join(" + ")}`);
-        } else if (colors.every((c) => COLOR_MAP[c] && COLOR_MAP[c].neutral)) {
+        if (hasTonal) notes.push(`Tonal uyum: ${colorLabels.join(" + ")}`);
+        else if (hasClassic) notes.push(`Klasik kontrast: ${colorLabels.join(" + ")}`);
+        else if (colors.every((c) => COLOR_MAP[c] && COLOR_MAP[c].neutral)) {
           notes.push(`Sade nötr palet: ${colorLabels.join(" + ")}`);
         } else {
           notes.push(`Ton dengesi: ${colorLabels.join(" + ")}`);
@@ -1642,29 +2194,19 @@
       }
 
       const freshItem = selected.find((i) => daysSinceWear(i.last_worn_at) >= 14);
-      if (freshItem) {
-        notes.push(`uzun süredir giyilmeyen "${freshItem.name}" öne çıkarıldı`);
-      }
+      if (freshItem) notes.push(`uzun süredir giyilmeyen "${freshItem.name}" öne çıkarıldı`);
 
-      if (ctx.temp === "soguk" && outfit.dis_giyim) {
-        notes.push("soğuk hava için katmanlı");
-      } else if (ctx.occasion !== "tumu" && OCCASION_MAP[ctx.occasion]) {
+      if (ctx.temp === "soguk" && outfit.dis_giyim) notes.push("soğuk hava için katmanlı");
+      else if (ctx.occasion !== "tumu" && OCCASION_MAP[ctx.occasion]) {
         notes.push(`${OCCASION_MAP[ctx.occasion].label.toLowerCase()} ortamına uygun`);
       }
-
       return notes.join(" · ");
     }
 
     function generateOutfit() {
       const ctx = getFilterContext();
       const next = {
-        elbise: null,
-        ust: null,
-        alt: null,
-        dis_giyim: null,
-        ayakkabi: null,
-        canta_aksesuar: null,
-        styleNote: "",
+        elbise: null, ust: null, alt: null, dis_giyim: null, ayakkabi: null, canta_aksesuar: null, styleNote: "",
       };
 
       const dressPool = getCandidates("elbise", ctx);
@@ -1677,36 +2219,32 @@
         else if (lockedSlots.ust || lockedSlots.alt) useDress = false;
         else if (dressPool.length && (!topPool.length || !bottomPool.length || Math.random() < 0.28)) {
           useDress = true;
-        } else {
-          useDress = false;
-        }
+        } else useDress = false;
       }
 
       if (useDress) {
-        const picked = pickWeightedTop(
-          dressPool.map((item) => ({ value: item, score: itemContextScore(item, ctx) })),
-          6
+        next.elbise = pickWeightedTop(
+          dressPool.map((item) => ({ value: item, score: itemContextScore(item, ctx) })), 6
         );
-        next.elbise = picked;
-      } else {
-        if (topPool.length && bottomPool.length) {
-          const pairs = [];
-          for (const t of topPool) {
-            const tScore = itemContextScore(t, ctx);
-            for (const b of bottomPool) {
-              const score = tScore + itemContextScore(b, ctx) + colorHarmonyScore(t.color, b.color);
-              pairs.push({ value: { ust: t, alt: b }, score });
-            }
+      } else if (topPool.length && bottomPool.length) {
+        const pairs = [];
+        for (const t of topPool) {
+          const tScore = itemContextScore(t, ctx);
+          for (const b of bottomPool) {
+            pairs.push({
+              value: { ust: t, alt: b },
+              score: tScore + itemContextScore(b, ctx) + colorHarmonyScore(t.color, b.color),
+            });
           }
-          const bestPair = pickWeightedTop(pairs, 8);
-          if (bestPair) {
-            next.ust = bestPair.ust;
-            next.alt = bestPair.alt;
-          }
-        } else {
-          next.ust = topPool[0] || null;
-          next.alt = bottomPool[0] || null;
         }
+        const bestPair = pickWeightedTop(pairs, 8);
+        if (bestPair) {
+          next.ust = bestPair.ust;
+          next.alt = bestPair.alt;
+        }
+      } else {
+        next.ust = topPool[0] || null;
+        next.alt = bottomPool[0] || null;
       }
 
       const coreItems = [next.elbise, next.ust, next.alt].filter(Boolean);
@@ -1716,9 +2254,7 @@
         if (!pool.length) return null;
         const scored = pool.map((cand) => {
           let s = itemContextScore(cand, ctx, isOuter);
-          for (const cItem of coreItems) {
-            s += colorHarmonyScore(cand.color, cItem.color) * 0.7;
-          }
+          for (const cItem of coreItems) s += colorHarmonyScore(cand.color, cItem.color) * 0.7;
           return { value: cand, score: s };
         });
         return pickWeightedTop(scored, 5);
@@ -1752,14 +2288,11 @@
         showToast("Bu kategoride başka temiz parça yok.");
         return;
       }
-
       delete lockedSlots[slotKey];
       const others = SLOT_ORDER.filter((k) => k !== slotKey).map((k) => currentOutfit[k]).filter(Boolean);
       const scored = pool.map((cand) => {
         let s = itemContextScore(cand, ctx, slotKey === "dis_giyim");
-        for (const o of others) {
-          s += colorHarmonyScore(cand.color, o.color);
-        }
+        for (const o of others) s += colorHarmonyScore(cand.color, o.color);
         return { value: cand, score: s };
       });
       currentOutfit[slotKey] = pickWeightedTop(scored, 4);
@@ -1767,15 +2300,13 @@
       renderOutfit();
     }
 
-    // Supabase Data Operations
+    // Supabase Operations
     async function ensureSignedUrls(paths) {
       const missing = [...new Set(paths.filter((p) => p && !getSignedUrl(p)))];
       if (!missing.length || !sb) return;
       for (let i = 0; i < missing.length; i += 100) {
         const chunk = missing.slice(i, i + 100);
-        const { data, error } = await sb.storage
-          .from(BUCKET_NAME)
-          .createSignedUrls(chunk, SIGNED_URL_TTL);
+        const { data, error } = await sb.storage.from(BUCKET_NAME).createSignedUrls(chunk, SIGNED_URL_TTL);
         if (error) {
           console.warn("Signed URL warning:", error.message);
           continue;
@@ -1794,15 +2325,13 @@
       try {
         const [itemsRes, logsRes] = await Promise.all([
           sb.from(ITEMS_TABLE).select("*").order("created_at", { ascending: false }),
-          sb.from(LOGS_TABLE).select("*").order("created_at", { ascending: false }).limit(120),
+          sb.from(LOGS_TABLE).select("*").order("created_at", { ascending: false }).limit(150),
         ]);
-
         if (itemsRes.error) throw itemsRes.error;
         if (logsRes.error) throw logsRes.error;
 
         items = itemsRes.data || [];
         logs = logsRes.data || [];
-
         await ensureSignedUrls(items.map((i) => i.image_path));
         updateHeaderStats();
 
@@ -1810,18 +2339,14 @@
         if (!hasCurrent) {
           generateOutfit();
         } else {
-          // Refresh references inside currentOutfit after reload
           for (const k of SLOT_ORDER) {
-            if (currentOutfit[k]) {
-              currentOutfit[k] = getItemById(currentOutfit[k].id);
-            }
+            if (currentOutfit[k]) currentOutfit[k] = getItemById(currentOutfit[k].id);
           }
           renderOutfit();
         }
 
         renderWardrobe();
         renderHistory();
-
         if (showMessage) showToast("Veriler güncellendi.", "success");
       } catch (err) {
         showToast("Veri yüklenemedi: " + (err.message || err), "error");
@@ -1840,17 +2365,25 @@
       return { filePath, size: blob.size, type: blob.type, width, height };
     }
 
-    // UI Builders
-    function createMediaNode(item, className) {
+    // Shared UI Builders
+    function createMediaNode(item) {
       const url = item ? getSignedUrl(item.image_path) : null;
       if (url) {
-        const img = el("img", className || "");
+        const img = el("img", "media-img");
         img.src = url;
         img.alt = item.name;
         img.loading = "lazy";
         return img;
       }
-      return el("div", "placeholder-box", "Görsel yüklenemedi");
+      return el("div", "placeholder-box", "Görsel yok");
+    }
+
+    function applyFitModeUI() {
+      const app = document.getElementById("appView");
+      app.classList.toggle("fit-contain", imgFitMode === "contain");
+      app.classList.toggle("fit-cover", imgFitMode === "cover");
+      document.getElementById("fitModeContain").classList.toggle("active", imgFitMode === "contain");
+      document.getElementById("fitModeCover").classList.toggle("active", imgFitMode === "cover");
     }
 
     function renderSingleChips(containerId, list, selectedKey, onSelect) {
@@ -1894,13 +2427,100 @@
     function updateHeaderStats() {
       const cleanCount = items.filter((i) => i.is_clean !== false).length;
       const dirtyCount = items.length - cleanCount;
-      const meta = dirtyCount > 0
+      document.getElementById("headerStats").textContent = dirtyCount > 0
         ? `${items.length} parça · ${dirtyCount} yıkamada`
         : `${items.length} parça hazır`;
-      document.getElementById("headerStats").textContent = meta;
       document.getElementById("statTotal").textContent = String(items.length);
       document.getElementById("statClean").textContent = String(cleanCount);
       document.getElementById("statLogs").textContent = String(logs.length);
+
+      const banner = document.getElementById("laundryBanner");
+      if (dirtyCount > 0) {
+        document.getElementById("laundryBannerText").textContent = `${dirtyCount} parça yıkamada görünüyor`;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function getCollageTileClass(count, idx) {
+      if (count === 1) return "span-6";
+      if (count === 2) return "span-3";
+      if (count === 3) return "span-2";
+      if (count === 4) return "span-3";
+      if (count === 5) return idx < 3 ? "span-2" : "span-3 compact";
+      return "span-2";
+    }
+
+    function renderCollageBoard(selectedSlots) {
+      const board = el("div", "collage-board");
+
+      const head = el("div", "collage-head");
+      const todayLabel = new Date().toLocaleDateString("tr-TR", {
+        day: "numeric", month: "long", weekday: "long",
+      });
+      head.appendChild(el("span", "collage-date", todayLabel));
+      const occ = document.getElementById("genOccasion").value;
+      const tagText = occ !== "tumu" && OCCASION_MAP[occ]
+        ? OCCASION_MAP[occ].label
+        : (currentWeather ? `${Math.round(currentWeather.temp)}°C · ${selectedCity.name}` : "Günün Kombini");
+      head.appendChild(el("span", "collage-tag", tagText));
+      board.appendChild(head);
+
+      const grid = el("div", "collage-grid");
+      selectedSlots.forEach((slotKey, idx) => {
+        const item = currentOutfit[slotKey];
+        const isLocked = lockedSlots[slotKey] === item.id;
+        const tile = el("div", `collage-tile ${getCollageTileClass(selectedSlots.length, idx)}${isLocked ? " locked" : ""}`);
+        tile.addEventListener("click", () => openEditModal(item));
+
+        tile.appendChild(createMediaNode(item));
+        tile.appendChild(el("span", "collage-cat", CAT_MAP[slotKey] ? CAT_MAP[slotKey].short : slotKey));
+
+        const tools = el("div", "collage-tools");
+        const lockBtn = el("button", "tile-icon-btn" + (isLocked ? " active" : ""), isLocked ? "●" : "○");
+        lockBtn.type = "button";
+        lockBtn.title = isLocked ? "Kilidi aç" : "Kilitle";
+        lockBtn.setAttribute("aria-label", isLocked ? "Kilidi aç" : "Kilitle");
+        lockBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (lockedSlots[slotKey] === item.id) delete lockedSlots[slotKey];
+          else lockedSlots[slotKey] = item.id;
+          renderOutfit();
+        });
+
+        const swapBtn = el("button", "tile-icon-btn", "↻");
+        swapBtn.type = "button";
+        swapBtn.title = "Sadece bunu değiştir";
+        swapBtn.setAttribute("aria-label", "Değiştir");
+        swapBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          swapSingleSlot(slotKey);
+        });
+
+        tools.appendChild(lockBtn);
+        tools.appendChild(swapBtn);
+        tile.appendChild(tools);
+        grid.appendChild(tile);
+      });
+      board.appendChild(grid);
+
+      const footer = el("div", "collage-footer");
+      const palette = el("div", "palette-strip");
+      const uniqueColors = [...new Set(selectedSlots.map((k) => currentOutfit[k].color))];
+      for (const cKey of uniqueColors) {
+        const meta = COLOR_MAP[cKey];
+        if (!meta) continue;
+        const dot = el("span", "palette-dot");
+        dot.style.background = meta.css;
+        dot.title = meta.label;
+        palette.appendChild(dot);
+      }
+      footer.appendChild(palette);
+      footer.appendChild(el("span", "muted-note", "● kilit · ↻ değiştir · parçaya dokun düzenle"));
+      board.appendChild(footer);
+
+      return board;
     }
 
     function renderOutfit() {
@@ -1938,64 +2558,63 @@
         return;
       }
 
-      const grid = el("div", "outfit-grid");
-      for (const slotKey of selectedSlots) {
-        const item = currentOutfit[slotKey];
-        const isLocked = lockedSlots[slotKey] === item.id;
-        const card = el("div", "slot-card" + (isLocked ? " locked" : ""));
+      if (outfitViewMode === "collage") {
+        container.appendChild(renderCollageBoard(selectedSlots));
+      } else {
+        const grid = el("div", "outfit-grid");
+        for (const slotKey of selectedSlots) {
+          const item = currentOutfit[slotKey];
+          const isLocked = lockedSlots[slotKey] === item.id;
+          const card = el("div", "slot-card" + (isLocked ? " locked" : ""));
 
-        const media = el("div", "slot-media");
-        media.appendChild(createMediaNode(item));
-        media.appendChild(el("span", "slot-badge", CAT_MAP[slotKey] ? CAT_MAP[slotKey].short : slotKey));
-        media.style.cursor = "pointer";
-        media.addEventListener("click", () => openEditModal(item));
+          const media = el("div", "slot-media");
+          media.appendChild(createMediaNode(item));
+          media.appendChild(el("span", "slot-badge", CAT_MAP[slotKey] ? CAT_MAP[slotKey].short : slotKey));
+          media.style.cursor = "pointer";
+          media.addEventListener("click", () => openEditModal(item));
 
-        const body = el("div", "slot-body");
-        body.appendChild(el("div", "slot-name", item.name));
+          const body = el("div", "slot-body");
+          body.appendChild(el("div", "slot-name", item.name));
 
-        const meta = el("div", "slot-meta");
-        const colorInfo = COLOR_MAP[item.color];
-        if (colorInfo) {
-          const dot = el("span", "color-dot");
-          dot.style.background = colorInfo.css;
-          meta.appendChild(dot);
-          meta.appendChild(el("span", "", colorInfo.label));
-        }
-        meta.appendChild(el("span", "", `· ${formatRelativeWear(item.last_worn_at)}`));
-        body.appendChild(meta);
-
-        const actions = el("div", "slot-actions");
-        const lockBtn = el("button", "mini-action" + (isLocked ? " active" : ""), isLocked ? "Kilitli" : "Kilitle");
-        lockBtn.type = "button";
-        lockBtn.addEventListener("click", () => {
-          if (lockedSlots[slotKey] === item.id) {
-            delete lockedSlots[slotKey];
-          } else {
-            lockedSlots[slotKey] = item.id;
+          const meta = el("div", "slot-meta");
+          const colorInfo = COLOR_MAP[item.color];
+          if (colorInfo) {
+            const dot = el("span", "color-dot");
+            dot.style.background = colorInfo.css;
+            meta.appendChild(dot);
+            meta.appendChild(el("span", "", colorInfo.label));
           }
-          renderOutfit();
-        });
+          meta.appendChild(el("span", "", `· ${formatRelativeWear(item.last_worn_at)}`));
+          body.appendChild(meta);
 
-        const swapBtn = el("button", "mini-action", "Değiştir");
-        swapBtn.type = "button";
-        swapBtn.addEventListener("click", () => swapSingleSlot(slotKey));
+          const actions = el("div", "slot-actions");
+          const lockBtn = el("button", "mini-action" + (isLocked ? " active" : ""), isLocked ? "Kilitli" : "Kilitle");
+          lockBtn.type = "button";
+          lockBtn.addEventListener("click", () => {
+            if (lockedSlots[slotKey] === item.id) delete lockedSlots[slotKey];
+            else lockedSlots[slotKey] = item.id;
+            renderOutfit();
+          });
 
-        actions.appendChild(lockBtn);
-        actions.appendChild(swapBtn);
-        body.appendChild(actions);
+          const swapBtn = el("button", "mini-action", "Değiştir");
+          swapBtn.type = "button";
+          swapBtn.addEventListener("click", () => swapSingleSlot(slotKey));
 
-        card.appendChild(media);
-        card.appendChild(body);
-        grid.appendChild(card);
+          actions.appendChild(lockBtn);
+          actions.appendChild(swapBtn);
+          body.appendChild(actions);
+
+          card.appendChild(media);
+          card.appendChild(body);
+          grid.appendChild(card);
+        }
+        container.appendChild(grid);
       }
 
-      container.appendChild(grid);
       actionsCard.classList.remove("hidden");
       document.getElementById("styleNoteBox").textContent =
         currentOutfit.styleNote || "Filtrelerine göre dengeli bir kombin hazırlandı.";
-
-      const unlockRow = document.getElementById("unlockAllRow");
-      unlockRow.classList.toggle("hidden", Object.keys(lockedSlots).length === 0);
+      document.getElementById("unlockAllRow").classList.toggle("hidden", Object.keys(lockedSlots).length === 0);
     }
 
     function renderWardrobeFilters() {
@@ -2036,8 +2655,7 @@
         if (query) {
           const colorLabel = COLOR_MAP[item.color] ? COLOR_MAP[item.color].label.toLowerCase() : "";
           const catLabel = CAT_MAP[item.category] ? CAT_MAP[item.category].label.toLowerCase() : "";
-          const hay = `${item.name.toLowerCase()} ${colorLabel} ${catLabel}`;
-          if (!hay.includes(query)) return false;
+          if (!`${item.name.toLowerCase()} ${colorLabel} ${catLabel}`.includes(query)) return false;
         }
         return true;
       });
@@ -2061,12 +2679,8 @@
 
         const media = el("div", "item-media");
         media.appendChild(createMediaNode(item));
-        if (item.is_clean === false) {
-          media.appendChild(el("span", "pill-overlay laundry", "Yıkamada"));
-        }
-        if ((item.wear_count || 0) > 0) {
-          media.appendChild(el("span", "pill-overlay", `${item.wear_count}×`));
-        }
+        if (item.is_clean === false) media.appendChild(el("span", "pill-overlay laundry", "Yıkamada"));
+        if ((item.wear_count || 0) > 0) media.appendChild(el("span", "pill-overlay", `${item.wear_count}×`));
 
         const info = el("div", "item-info");
         info.appendChild(el("div", "item-name", item.name));
@@ -2079,8 +2693,7 @@
           sub.appendChild(dot);
           sub.appendChild(el("span", "", colorInfo.label));
         }
-        const warmthLbl = WARMTH_MAP[item.warmth] ? WARMTH_MAP[item.warmth].label : "";
-        if (warmthLbl) sub.appendChild(el("span", "", `· ${warmthLbl}`));
+        if (WARMTH_MAP[item.warmth]) sub.appendChild(el("span", "", `· ${WARMTH_MAP[item.warmth].label}`));
 
         info.appendChild(sub);
         card.appendChild(media);
@@ -2089,17 +2702,96 @@
       }
     }
 
+    function renderInsightsPanel(container) {
+      const neverWornCount = items.filter((i) => !i.wear_count).length;
+      const wornLogsCount = logs.filter((l) => l.is_worn).length;
+
+      const summaryCard = el("div", "card");
+      const statsGrid = el("div", "stats-grid");
+      [
+        [items.length, "Toplam parça"],
+        [wornLogsCount, "Giyilen kombin"],
+        [neverWornCount, "Hiç giyilmeyen"],
+      ].forEach(([val, lbl]) => {
+        const box = el("div", "stat-box");
+        box.appendChild(el("div", "stat-val", String(val)));
+        box.appendChild(el("div", "stat-lbl", lbl));
+        statsGrid.appendChild(box);
+      });
+      summaryCard.appendChild(statsGrid);
+      container.appendChild(summaryCard);
+
+      // Category distribution
+      const catCard = el("div", "card stack");
+      catCard.appendChild(el("p", "section-label", "Kategori Dağılımı"));
+      const maxCount = Math.max(1, ...CATEGORIES.map((c) => items.filter((i) => i.category === c.key).length));
+      for (const cat of CATEGORIES) {
+        const count = items.filter((i) => i.category === cat.key).length;
+        const row = el("div", "cat-bar-row");
+        row.appendChild(el("span", "", cat.short));
+        const track = el("div", "cat-bar-track");
+        const fill = el("div", "cat-bar-fill");
+        fill.style.width = `${Math.round((count / maxCount) * 100)}%`;
+        track.appendChild(fill);
+        row.appendChild(track);
+        row.appendChild(el("span", "muted-note", String(count)));
+        catCard.appendChild(row);
+      }
+      container.appendChild(catCard);
+
+      function buildItemInsightList(title, list, metaFn) {
+        const card = el("div", "card stack");
+        card.appendChild(el("p", "section-label", title));
+        if (!list.length) {
+          card.appendChild(el("p", "muted-note", "Henüz yeterli veri yok."));
+          return card;
+        }
+        for (const item of list) {
+          const row = el("div", "insight-row");
+          row.addEventListener("click", () => openEditModal(item));
+          const thumb = el("div", "insight-thumb");
+          thumb.appendChild(createMediaNode(item));
+          const info = el("div", "");
+          info.style.minWidth = "0";
+          info.appendChild(el("div", "slot-name", item.name));
+          info.appendChild(el("div", "muted-note", metaFn(item)));
+          row.appendChild(thumb);
+          row.appendChild(info);
+          card.appendChild(row);
+        }
+        return card;
+      }
+
+      const mostWorn = [...items]
+        .filter((i) => (i.wear_count || 0) > 0)
+        .sort((a, b) => (b.wear_count || 0) - (a.wear_count || 0))
+        .slice(0, 4);
+      container.appendChild(
+        buildItemInsightList("En Çok Giyilenler", mostWorn, (i) => `${i.wear_count} kez · ${formatRelativeWear(i.last_worn_at)}`)
+      );
+
+      const forgotten = [...items]
+        .filter((i) => i.is_clean !== false)
+        .sort((a, b) => daysSinceWear(b.last_worn_at) - daysSinceWear(a.last_worn_at))
+        .slice(0, 4);
+      container.appendChild(
+        buildItemInsightList("Dolapta Unutulanlar", forgotten, (i) => `${formatRelativeWear(i.last_worn_at)} · dokun ve kombinle`)
+      );
+    }
+
     function renderHistory() {
       const listEl = document.getElementById("historyList");
       listEl.innerHTML = "";
 
-      const filtered = logs.filter((l) => (historySubTab === "worn" ? l.is_worn : l.is_favorite));
+      if (historySubTab === "stats") {
+        renderInsightsPanel(listEl);
+        return;
+      }
 
+      const filtered = logs.filter((l) => (historySubTab === "worn" ? l.is_worn : l.is_favorite));
       if (!filtered.length) {
         const empty = el("div", "empty-state");
-        empty.appendChild(
-          el("h3", "", historySubTab === "worn" ? "Henüz giyim kaydı yok" : "Henüz favori kombin yok")
-        );
+        empty.appendChild(el("h3", "", historySubTab === "worn" ? "Henüz giyim kaydı yok" : "Henüz favori kombin yok"));
         empty.appendChild(
           el(
             "p",
@@ -2115,27 +2807,20 @@
 
       for (const entry of filtered) {
         const card = el("div", "log-card");
-
         const header = el("div", "log-header");
         const titleBox = el("div");
         const defaultTitle = entry.title || (entry.occasion && OCCASION_MAP[entry.occasion]
           ? `${OCCASION_MAP[entry.occasion].label} kombini`
           : "Günlük kombin");
         titleBox.appendChild(el("div", "log-title", defaultTitle));
-
         const dateLabel = entry.is_worn
           ? new Date(entry.worn_date + "T12:00:00").toLocaleDateString("tr-TR", {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
+              day: "numeric", month: "long", year: "numeric",
             })
           : "Kayıtlı favori";
         titleBox.appendChild(el("div", "log-date", dateLabel));
-
         header.appendChild(titleBox);
-        if (entry.is_favorite) {
-          header.appendChild(el("span", "chip", "★ Favori"));
-        }
+        if (entry.is_favorite) header.appendChild(el("span", "chip", "★ Favori"));
         card.appendChild(header);
 
         const thumbs = el("div", "log-thumbs");
@@ -2143,7 +2828,7 @@
           const item = getItemById(itemId);
           const wrap = el("div", "log-thumb");
           if (item && getSignedUrl(item.image_path)) {
-            const img = el("img");
+            const img = el("img", "media-img");
             img.src = getSignedUrl(item.image_path);
             img.alt = item.name;
             wrap.appendChild(img);
@@ -2242,6 +2927,14 @@
       });
     }
 
+    function setOutfitViewMode(mode) {
+      outfitViewMode = mode;
+      writePref(STORAGE_KEYS.outfitView, mode);
+      document.getElementById("viewModeCollage").classList.toggle("active", mode === "collage");
+      document.getElementById("viewModeCards").classList.toggle("active", mode === "cards");
+      renderOutfit();
+    }
+
     function switchTab(tab) {
       activeTab = tab;
       document.getElementById("tabKombin").classList.toggle("hidden", tab !== "kombin");
@@ -2255,13 +2948,13 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Actions: Wear, Favorite, Delete Log
+    // Actions: Wear, Favorite, Bulk Clean
     async function logOutfitByIds(itemIds, occasion = null, title = null) {
       const validIds = (itemIds || []).filter(Boolean);
       if (!validIds.length) return;
 
-      const btn = document.getElementById("wearBtn");
-      btn.disabled = true;
+      const wearBtn = document.getElementById("wearBtn");
+      wearBtn.disabled = true;
       try {
         const wornDate = getLocalDateString();
         const nowIso = new Date().toISOString();
@@ -2282,13 +2975,10 @@
           validIds.map((id) => {
             const item = getItemById(id);
             if (!item) return Promise.resolve();
-            return sb
-              .from(ITEMS_TABLE)
-              .update({
-                wear_count: (item.wear_count || 0) + 1,
-                last_worn_at: nowIso,
-              })
-              .eq("id", id);
+            return sb.from(ITEMS_TABLE).update({
+              wear_count: (item.wear_count || 0) + 1,
+              last_worn_at: nowIso,
+            }).eq("id", id);
           })
         );
 
@@ -2297,16 +2987,13 @@
       } catch (err) {
         showToast("Kaydedilemedi: " + (err.message || err), "error");
       } finally {
-        btn.disabled = false;
+        wearBtn.disabled = false;
       }
     }
 
     async function toggleLogFavorite(entry) {
       try {
-        const { error } = await sb
-          .from(LOGS_TABLE)
-          .update({ is_favorite: !entry.is_favorite })
-          .eq("id", entry.id);
+        const { error } = await sb.from(LOGS_TABLE).update({ is_favorite: !entry.is_favorite }).eq("id", entry.id);
         if (error) throw error;
         entry.is_favorite = !entry.is_favorite;
         renderHistory();
@@ -2349,7 +3036,6 @@
         URL.revokeObjectURL(editState.previewUrl);
         editState.previewUrl = null;
       }
-
       document.getElementById("editPhotoInput").value = "";
       document.getElementById("editPhotoPreview").src = getSignedUrl(item.image_path) || "";
       document.getElementById("editName").value = item.name;
@@ -2384,7 +3070,10 @@
         document.getElementById("settingsUserEmail").textContent = `Oturum: ${currentUser.email}`;
         if (loadedUserId !== currentUser.id) {
           loadedUserId = currentUser.id;
-          setTimeout(() => loadAllData(false), 0);
+          setTimeout(() => {
+            fetchWeather(false, false);
+            loadAllData(false);
+          }, 0);
         }
       } else {
         loadedUserId = null;
@@ -2430,6 +3119,98 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
+    document.getElementById("weatherRefreshBtn").addEventListener("click", () => {
+      fetchWeather(true, false);
+      showToast("Hava durumu yenileniyor…");
+    });
+
+    document.getElementById("weatherApplyBtn").addEventListener("click", () => {
+      applyWeatherToFilters(true);
+      showToast("Filtreler havaya göre ayarlandı!", "success");
+    });
+
+    document.getElementById("weatherCityBtn").addEventListener("click", () => {
+      renderCityPresets();
+      document.getElementById("citySearchResults").innerHTML = "";
+      document.getElementById("citySearchInput").value = "";
+      document.getElementById("cityModal").classList.remove("hidden");
+    });
+
+    document.getElementById("closeCityModal").addEventListener("click", () => {
+      document.getElementById("cityModal").classList.add("hidden");
+    });
+
+    document.getElementById("useGeoBtn").addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        showToast("Tarayıcı konum özelliğini desteklemiyor.", "error");
+        return;
+      }
+      const btn = document.getElementById("useGeoBtn");
+      btn.disabled = true;
+      btn.textContent = "Konum alınıyor…";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          btn.disabled = false;
+          btn.textContent = "Konumumu Kullan (GPS)";
+          selectedCity = {
+            name: "Konumum",
+            admin: "",
+            lat: pos.coords.latitude,
+            lon: pos.coords.longitude,
+          };
+          writePref(STORAGE_KEYS.city, selectedCity);
+          document.getElementById("cityModal").classList.add("hidden");
+          fetchWeather(true, true);
+          showToast("Konum hava durumu uygulanıyor…");
+        },
+        () => {
+          btn.disabled = false;
+          btn.textContent = "Konumumu Kullan (GPS)";
+          showToast("Konum izni alınamadı.", "error");
+        },
+        { timeout: 8000 }
+      );
+    });
+
+    document.getElementById("citySearchForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const query = document.getElementById("citySearchInput").value.trim();
+      if (!query) return;
+      const resultsEl = document.getElementById("citySearchResults");
+      const btn = document.getElementById("citySearchBtn");
+      btn.disabled = true;
+      resultsEl.innerHTML = "";
+      try {
+        const res = await fetch(
+          `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=5&language=tr&format=json`
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const hits = json.results || [];
+        if (!hits.length) {
+          resultsEl.appendChild(el("p", "muted-note", "Şehir bulunamadı."));
+          return;
+        }
+        for (const hit of hits) {
+          const label = [hit.name, hit.admin1, hit.country].filter(Boolean).join(", ");
+          const itemBtn = el("button", "city-result-btn", label);
+          itemBtn.type = "button";
+          itemBtn.addEventListener("click", () => {
+            selectedCity = { name: hit.name, admin: hit.country || "", lat: hit.latitude, lon: hit.longitude };
+            writePref(STORAGE_KEYS.city, selectedCity);
+            document.getElementById("cityModal").classList.add("hidden");
+            fetchWeather(true, true);
+            showToast(`${hit.name} seçildi.`);
+          });
+          resultsEl.appendChild(itemBtn);
+        }
+      } catch {
+        resultsEl.appendChild(el("p", "muted-note", "Arama şu an yapılamadı."));
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
     document.querySelectorAll("#modeChips .chip").forEach((btn) => {
       btn.addEventListener("click", () => {
         setOutfitMode(btn.dataset.mode);
@@ -2447,6 +3228,9 @@
       document.getElementById(id).addEventListener("change", () => generateOutfit());
     });
 
+    document.getElementById("viewModeCollage").addEventListener("click", () => setOutfitViewMode("collage"));
+    document.getElementById("viewModeCards").addEventListener("click", () => setOutfitViewMode("cards"));
+
     document.getElementById("shuffleBtn").addEventListener("click", () => generateOutfit());
 
     document.getElementById("unlockAllBtn").addEventListener("click", () => {
@@ -2456,8 +3240,7 @@
 
     document.getElementById("wearBtn").addEventListener("click", () => {
       const ids = SLOT_ORDER.map((k) => currentOutfit[k]?.id).filter(Boolean);
-      const occ = document.getElementById("genOccasion").value;
-      logOutfitByIds(ids, occ, null);
+      logOutfitByIds(ids, document.getElementById("genOccasion").value, null);
     });
 
     document.getElementById("saveFavBtn").addEventListener("click", () => {
@@ -2465,13 +3248,8 @@
       document.getElementById("favModal").classList.remove("hidden");
     });
 
-    document.getElementById("closeFavModal").addEventListener("click", () => {
-      document.getElementById("favModal").classList.add("hidden");
-    });
-
-    document.getElementById("cancelFavBtn").addEventListener("click", () => {
-      document.getElementById("favModal").classList.add("hidden");
-    });
+    document.getElementById("closeFavModal").addEventListener("click", () => document.getElementById("favModal").classList.add("hidden"));
+    document.getElementById("cancelFavBtn").addEventListener("click", () => document.getElementById("favModal").classList.add("hidden"));
 
     document.getElementById("favForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -2501,10 +3279,29 @@
       }
     });
 
-    // Wardrobe filters
+    // Wardrobe filters & Bulk Clean
     document.getElementById("searchInput").addEventListener("input", () => renderWardrobe());
     document.getElementById("wardrobeSeasonFilter").addEventListener("change", () => renderWardrobe());
     document.getElementById("onlyCleanFilter").addEventListener("change", () => renderWardrobe());
+
+    document.getElementById("markAllCleanBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("markAllCleanBtn");
+      btn.disabled = true;
+      try {
+        const { error } = await sb
+          .from(ITEMS_TABLE)
+          .update({ is_clean: true })
+          .eq("user_id", currentUser.id)
+          .eq("is_clean", false);
+        if (error) throw error;
+        showToast("Tüm parçalar temiz olarak işaretlendi!", "success");
+        await loadAllData(false);
+      } catch (err) {
+        showToast("Güncellenemedi: " + (err.message || err), "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     // Add item photo preview
     document.getElementById("addPhotoInput").addEventListener("change", (e) => {
@@ -2529,7 +3326,7 @@
       preview.src = addState.previewUrl;
       preview.classList.remove("hidden");
       placeholder.classList.add("hidden");
-      info.textContent = `Seçilen dosya: ${formatBytes(file.size)} (kaydederken otomatik küçültülecek)`;
+      info.textContent = `Seçilen dosya: ${formatBytes(file.size)} (şeffaflık korunarak küçültülecek)`;
     });
 
     // Add item submit
@@ -2559,7 +3356,6 @@
           image_path: uploaded.filePath,
           is_clean: true,
         });
-
         if (dbError) {
           await sb.storage.from(BUCKET_NAME).remove([uploaded.filePath]);
           throw dbError;
@@ -2607,9 +3403,7 @@
         delete lockedSlots.elbise;
       }
       lockedSlots[item.category] = item.id;
-      if (!item.is_clean) {
-        showToast("Bu parça yıkamada görünse de kombine kilitlendi.");
-      }
+      if (!item.is_clean) showToast("Bu parça yıkamada görünse de kombine kilitlendi.");
       closeEditModal();
       switchTab("kombin");
       generateOutfit();
@@ -2619,7 +3413,6 @@
       e.preventDefault();
       const item = getItemById(editState.itemId);
       if (!item) return;
-
       const btn = document.getElementById("editSaveBtn");
       btn.disabled = true;
       let newPath = item.image_path;
@@ -2632,31 +3425,25 @@
           newPath = uploaded.filePath;
           replacedPhoto = true;
         }
-
-        const { error } = await sb
-          .from(ITEMS_TABLE)
-          .update({
-            name: document.getElementById("editName").value.trim(),
-            category: editState.category,
-            color: editState.color,
-            warmth: editState.warmth,
-            seasons: [...editState.seasons],
-            occasions: [...editState.occasions],
-            is_clean: document.getElementById("editIsClean").checked,
-            image_path: newPath,
-          })
-          .eq("id", item.id);
+        const { error } = await sb.from(ITEMS_TABLE).update({
+          name: document.getElementById("editName").value.trim(),
+          category: editState.category,
+          color: editState.color,
+          warmth: editState.warmth,
+          seasons: [...editState.seasons],
+          occasions: [...editState.occasions],
+          is_clean: document.getElementById("editIsClean").checked,
+          image_path: newPath,
+        }).eq("id", item.id);
 
         if (error) {
           if (replacedPhoto) await sb.storage.from(BUCKET_NAME).remove([newPath]);
           throw error;
         }
-
         if (replacedPhoto && item.image_path && item.image_path !== newPath) {
           await sb.storage.from(BUCKET_NAME).remove([item.image_path]);
           signedUrlCache.delete(item.image_path);
         }
-
         closeEditModal();
         showToast("Parça güncellendi.", "success");
         await loadAllData(false);
@@ -2671,7 +3458,6 @@
       const item = getItemById(editState.itemId);
       if (!item) return;
       const delBtn = document.getElementById("editDeleteBtn");
-
       if (!editState.deleteArmed) {
         editState.deleteArmed = true;
         delBtn.textContent = "Emin misin? Sil";
@@ -2679,15 +3465,11 @@
         editState.deleteTimer = setTimeout(resetDeleteArm, 4000);
         return;
       }
-
       delBtn.disabled = true;
       try {
-        const { error: storageError } = await sb.storage.from(BUCKET_NAME).remove([item.image_path]);
-        if (storageError) console.warn("Storage delete warning:", storageError.message);
-
+        await sb.storage.from(BUCKET_NAME).remove([item.image_path]);
         const { error: dbError } = await sb.from(ITEMS_TABLE).delete().eq("id", item.id);
         if (dbError) throw dbError;
-
         signedUrlCache.delete(item.image_path);
         for (const k of Object.keys(lockedSlots)) {
           if (lockedSlots[k] === item.id) delete lockedSlots[k];
@@ -2703,28 +3485,38 @@
     });
 
     // History sub-tabs
-    document.getElementById("subTabWorn").addEventListener("click", () => {
-      historySubTab = "worn";
-      document.getElementById("subTabWorn").classList.add("active");
-      document.getElementById("subTabFav").classList.remove("active");
+    function setHistorySubTab(tab) {
+      historySubTab = tab;
+      document.getElementById("subTabWorn").classList.toggle("active", tab === "worn");
+      document.getElementById("subTabFav").classList.toggle("active", tab === "fav");
+      document.getElementById("subTabStats").classList.toggle("active", tab === "stats");
       renderHistory();
-    });
-
-    document.getElementById("subTabFav").addEventListener("click", () => {
-      historySubTab = "fav";
-      document.getElementById("subTabFav").classList.add("active");
-      document.getElementById("subTabWorn").classList.remove("active");
-      renderHistory();
-    });
+    }
+    document.getElementById("subTabWorn").addEventListener("click", () => setHistorySubTab("worn"));
+    document.getElementById("subTabFav").addEventListener("click", () => setHistorySubTab("fav"));
+    document.getElementById("subTabStats").addEventListener("click", () => setHistorySubTab("stats"));
 
     // Settings & Backup
     document.getElementById("openSettingsBtn").addEventListener("click", () => {
       updateHeaderStats();
+      applyFitModeUI();
       document.getElementById("settingsModal").classList.remove("hidden");
     });
 
     document.getElementById("closeSettingsModal").addEventListener("click", () => {
       document.getElementById("settingsModal").classList.add("hidden");
+    });
+
+    document.getElementById("fitModeContain").addEventListener("click", () => {
+      imgFitMode = "contain";
+      writePref(STORAGE_KEYS.imgFit, imgFitMode);
+      applyFitModeUI();
+    });
+
+    document.getElementById("fitModeCover").addEventListener("click", () => {
+      imgFitMode = "cover";
+      writePref(STORAGE_KEYS.imgFit, imgFitMode);
+      applyFitModeUI();
     });
 
     document.getElementById("syncBtn").addEventListener("click", async () => {
@@ -2751,7 +3543,7 @@
     });
 
     // Close modals when tapping backdrop
-    ["editModal", "favModal", "settingsModal"].forEach((id) => {
+    ["editModal", "favModal", "cityModal", "settingsModal"].forEach((id) => {
       document.getElementById(id).addEventListener("click", (e) => {
         if (e.target.id === id) {
           if (id === "editModal") closeEditModal();
@@ -2767,6 +3559,8 @@
       document.getElementById("genTemp").value =
         defaultSeason === "kis" ? "soguk" : defaultSeason === "yaz" ? "sicak" : "ilik";
 
+      setOutfitViewMode(outfitViewMode);
+      applyFitModeUI();
       renderWardrobeFilters();
       renderAddFormControls();
 
@@ -2774,7 +3568,6 @@
         document.getElementById("loginError").textContent = "Supabase kütüphanesi yüklenemedi.";
         return;
       }
-
       if (SUPABASE_ANON_KEY.includes("BURAYA_")) {
         document.getElementById("loginError").textContent =
           "Önce index.html içindeki SUPABASE_ANON_KEY değerini doldur.";
