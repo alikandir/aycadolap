@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Dolap Test" />
+  <title>Dolap Bulut Testi</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --card: #ffffff;
+      --text: #1f1f1f;
+      --muted: #666666;
+      --border: #e2dfd9;
+      --accent: #2c5e4f;
+      --danger: #b42318;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    main {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .hidden { display: none !important; }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"],
+    input[type="file"] {
+      width: 100%;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+      background: #fafafa;
+      color: var(--text);
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: #eceae4;
+      color: var(--text);
+    }
+
+    button.danger {
+      background: var(--danger);
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .user-badge {
+      font-size: 0.85rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .items-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .item-card {
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      background: #fcfcfb;
+    }
+
+    .item-thumb {
+      width: 76px;
+      height: 76px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #ebe8e1;
+      display: block;
+    }
+
+    .item-thumb-placeholder {
+      width: 76px;
+      height: 76px;
+      border-radius: 8px;
+      background: #ebe8e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 4px;
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      word-break: break-word;
+    }
+
+    .item-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    pre#log {
+      margin: 8px 0 0;
+      padding: 10px;
+      background: #171717;
+      color: #d6f5d6;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      line-height: 1.4;
+      max-height: 220px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Dolap Bulut Testi</h1>
+      <p class="subtitle">iPhone Safari + GitHub Pages + Supabase doğrulama sayfası</p>
+    </header>
+
+    <!-- Login Card -->
+    <section id="authCard" class="card">
+      <h2>1. Giriş Yap</h2>
+      <form id="loginForm">
+        <label for="emailInput">E-posta</label>
+        <input id="emailInput" type="email" autocomplete="email" placeholder="ornek@eposta.com" required />
+
+        <label for="passwordInput">Şifre</label>
+        <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Şifren" required />
+
+        <button id="loginBtn" type="submit" style="width: 100%;">Giriş Yap</button>
+      </form>
+    </section>
+
+    <!-- Authenticated App Card -->
+    <section id="appCard" class="card hidden">
+      <div class="row" style="margin-bottom: 14px;">
+        <span id="userEmail" class="user-badge"></span>
+        <button id="logoutBtn" type="button" class="secondary" style="padding: 7px 12px; font-size: 0.85rem;">Çıkış Yap</button>
+      </div>
+
+      <h2>2. Fotoğraf Yükle ve Kaydet</h2>
+      <form id="uploadForm">
+        <label for="titleInput">Parça adı</label>
+        <input id="titleInput" type="text" placeholder="Örn: Bej triko kazak" maxlength="80" />
+
+        <label for="photoInput">Fotoğraf (kamera veya galeri)</label>
+        <input id="photoInput" type="file" accept="image/*" required />
+
+        <div class="btn-group">
+          <button id="saveBtn" type="submit" style="flex: 1;">Sıkıştır ve Kaydet</button>
+          <button id="refreshBtn" type="button" class="secondary">Yenile</button>
+        </div>
+      </form>
+
+      <h2 style="margin-top: 20px; margin-bottom: 4px;">3. Kayıtlı Test Parçaları</h2>
+      <div id="itemsList" class="items-list"></div>
+    </section>
+
+    <!-- On-Screen Debug Log -->
+    <section class="card">
+      <div class="row">
+        <h2 style="margin: 0;">Canlı Test Günlüğü</h2>
+        <button id="clearLogBtn" type="button" class="secondary" style="padding: 6px 10px; font-size: 0.8rem;">Temizle</button>
+      </div>
+      <pre id="log"></pre>
+    </section>
+  </main>
+
+  <script>
+    // Replace these two values with your Supabase Project URL and public anon/publishable key.
+    // Never put a service_role or secret key here.
+    const SUPABASE_URL = "https://supabase.com/dashboard/project/dxfybhqrdruszyawrmzf";
+    const SUPABASE_ANON_KEY = "sb_publishable_Uv8X_GMJds6xzEN1Q5Lvvg_s0WJ9uv9";
+
+    const BUCKET_NAME = "wardrobe-photos";
+    const TABLE_NAME = "wardrobe_test_items";
+    const MAX_IMAGE_DIM = 1000;
+
+    const authCard = document.getElementById("authCard");
+    const appCard = document.getElementById("appCard");
+    const loginForm = document.getElementById("loginForm");
+    const loginBtn = document.getElementById("loginBtn");
+    const emailInput = document.getElementById("emailInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const userEmailEl = document.getElementById("userEmail");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const uploadForm = document.getElementById("uploadForm");
+    const titleInput = document.getElementById("titleInput");
+    const photoInput = document.getElementById("photoInput");
+    const saveBtn = document.getElementById("saveBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const itemsList = document.getElementById("itemsList");
+    const logEl = document.getElementById("log");
+    const clearLogBtn = document.getElementById("clearLogBtn");
+
+    let sb = null;
+    let currentUser = null;
+    let lastLoadedUserId = null;
+
+    function log(message) {
+      const time = new Date().toLocaleTimeString("tr-TR", { hour12: false });
+      logEl.textContent = `[${time}] ${message}\n` + logEl.textContent;
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function generateId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    }
+
+    function loadImage(url) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error("Görsel tarayıcıda açılamadı."));
+        img.src = url;
+      });
+    }
+
+    function canvasToBlob(canvas, mimeType, quality) {
+      return new Promise((resolve) => {
+        canvas.toBlob((blob) => resolve(blob), mimeType, quality);
+      });
+    }
+
+    // Resizes and compresses image in-browser with WebP -> JPEG fallback for iOS Safari
+    async function compressImage(file) {
+      const objectUrl = URL.createObjectURL(file);
+      const canvas = document.createElement("canvas");
+      try {
+        const img = await loadImage(objectUrl);
+        let width = img.naturalWidth || img.width;
+        let height = img.naturalHeight || img.height;
+
+        if (!width || !height) {
+          throw new Error("Görsel boyutları okunamadı.");
+        }
+
+        if (width > MAX_IMAGE_DIM || height > MAX_IMAGE_DIM) {
+          const scale = MAX_IMAGE_DIM / Math.max(width, height);
+          width = Math.round(width * scale);
+          height = Math.round(height * scale);
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        // Fill white behind transparent PNGs in case JPEG fallback is used
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+
+        let blob = await canvasToBlob(canvas, "image/webp", 0.8);
+        if (!blob || blob.type !== "image/webp") {
+          blob = await canvasToBlob(canvas, "image/jpeg", 0.82);
+        }
+        if (!blob) {
+          throw new Error("Görsel sıkıştırılamadı.");
+        }
+
+        const ext = blob.type === "image/webp" ? "webp" : "jpg";
+        return { blob, ext, width, height };
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+        // Release canvas memory promptly on iOS Safari
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+    }
+
+    function setAuthenticatedUI(session) {
+      currentUser = session ? session.user : null;
+
+      if (currentUser) {
+        authCard.classList.add("hidden");
+        appCard.classList.remove("hidden");
+        userEmailEl.textContent = `Oturum: ${currentUser.email}`;
+
+        if (lastLoadedUserId !== currentUser.id) {
+          lastLoadedUserId = currentUser.id;
+          // Schedule outside auth callback to avoid client lock contention
+          setTimeout(() => {
+            loadItems();
+          }, 0);
+        }
+      } else {
+        lastLoadedUserId = null;
+        authCard.classList.remove("hidden");
+        appCard.classList.add("hidden");
+        userEmailEl.textContent = "";
+        itemsList.innerHTML = "";
+      }
+    }
+
+    function renderItems(items, urlMap) {
+      itemsList.innerHTML = "";
+
+      if (!items.length) {
+        const empty = document.createElement("p");
+        empty.className = "subtitle";
+        empty.textContent = "Henüz kayıtlı parça yok. İlk test fotoğrafını yukarıdan yükle.";
+        itemsList.appendChild(empty);
+        return;
+      }
+
+      for (const item of items) {
+        const card = document.createElement("div");
+        card.className = "item-card";
+
+        const signedUrl = urlMap.get(item.image_path);
+        if (signedUrl) {
+          const img = document.createElement("img");
+          img.className = "item-thumb";
+          img.src = signedUrl;
+          img.alt = item.title;
+          card.appendChild(img);
+        } else {
+          const placeholder = document.createElement("div");
+          placeholder.className = "item-thumb-placeholder";
+          placeholder.textContent = "Görsel yok";
+          card.appendChild(placeholder);
+        }
+
+        const info = document.createElement("div");
+        const titleEl = document.createElement("div");
+        titleEl.className = "item-title";
+        titleEl.textContent = item.title;
+
+        const metaEl = document.createElement("div");
+        metaEl.className = "item-meta";
+        const dateStr = new Date(item.created_at).toLocaleString("tr-TR");
+        const shortFile = item.image_path.split("/").pop();
+        metaEl.textContent = `${dateStr} · ${shortFile}`;
+
+        info.appendChild(titleEl);
+        info.appendChild(metaEl);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "Sil";
+        delBtn.addEventListener("click", () => deleteItem(item, delBtn));
+
+        card.appendChild(info);
+        card.appendChild(delBtn);
+        itemsList.appendChild(card);
+      }
+    }
+
+    async function loadItems() {
+      if (!sb || !currentUser) return;
+      refreshBtn.disabled = true;
+      try {
+        const { data: items, error } = await sb
+          .from(TABLE_NAME)
+          .select("id, title, image_path, created_at")
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        const urlMap = new Map();
+        if (items.length > 0) {
+          const paths = items.map((item) => item.image_path);
+          const { data: signedData, error: signedError } = await sb.storage
+            .from(BUCKET_NAME)
+            .createSignedUrls(paths, 3600);
+
+          if (signedError) {
+            log(`Uyarı: İmzalı görsel linki alınamadı -> ${signedError.message}`);
+          } else if (Array.isArray(signedData)) {
+            for (const entry of signedData) {
+              if (entry.signedUrl && !entry.error) {
+                urlMap.set(entry.path, entry.signedUrl);
+              }
+            }
+          }
+        }
+
+        renderItems(items, urlMap);
+        log(`Liste güncellendi: ${items.length} kayıt bulundu.`);
+      } catch (err) {
+        log(`HATA (liste okunamadı): ${err.message || err}`);
+      } finally {
+        refreshBtn.disabled = false;
+      }
+    }
+
+    async function deleteItem(item, buttonEl) {
+      if (!sb || !currentUser) return;
+      buttonEl.disabled = true;
+      try {
+        const { error: storageError } = await sb.storage
+          .from(BUCKET_NAME)
+          .remove([item.image_path]);
+        if (storageError) throw storageError;
+
+        const { error: dbError } = await sb
+          .from(TABLE_NAME)
+          .delete()
+          .eq("id", item.id);
+        if (dbError) throw dbError;
+
+        log(`Silindi: "${item.title}"`);
+        await loadItems();
+      } catch (err) {
+        log(`HATA (silme): ${err.message || err}`);
+        buttonEl.disabled = false;
+      }
+    }
+
+    clearLogBtn.addEventListener("click", () => {
+      logEl.textContent = "";
+    });
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!sb) return;
+      loginBtn.disabled = true;
+      try {
+        const { data, error } = await sb.auth.signInWithPassword({
+          email: emailInput.value.trim(),
+          password: passwordInput.value,
+        });
+        if (error) throw error;
+        passwordInput.value = "";
+        log(`Giriş başarılı: ${data.user.email}`);
+      } catch (err) {
+        log(`HATA (giriş): ${err.message || err}`);
+      } finally {
+        loginBtn.disabled = false;
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      if (!sb) return;
+      const { error } = await sb.auth.signOut();
+      if (error) {
+        log(`HATA (çıkış): ${error.message}`);
+      } else {
+        log("Çıkış yapıldı.");
+      }
+    });
+
+    refreshBtn.addEventListener("click", () => {
+      loadItems();
+    });
+
+    uploadForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!sb || !currentUser) return;
+
+      const file = photoInput.files && photoInput.files[0];
+      if (!file) {
+        log("Lütfen önce bir fotoğraf seç.");
+        return;
+      }
+
+      const title = titleInput.value.trim() || "Test Parçası";
+      saveBtn.disabled = true;
+      const startTime = performance.now();
+
+      try {
+        log(`Orijinal dosya: ${file.type || "bilinmiyor"} · ${formatBytes(file.size)}`);
+
+        const { blob, ext, width, height } = await compressImage(file);
+        log(`Sıkıştırıldı: ${blob.type} · ${width}x${height} · ${formatBytes(blob.size)}`);
+
+        const filePath = `${currentUser.id}/${generateId()}.${ext}`;
+
+        const { error: uploadError } = await sb.storage
+          .from(BUCKET_NAME)
+          .upload(filePath, blob, {
+            contentType: blob.type,
+            upsert: false,
+          });
+        if (uploadError) throw uploadError;
+
+        const { error: insertError } = await sb
+          .from(TABLE_NAME)
+          .insert({
+            user_id: currentUser.id,
+            title,
+            image_path: filePath,
+          });
+
+        if (insertError) {
+          // Clean up uploaded file if database insert fails
+          await sb.storage.from(BUCKET_NAME).remove([filePath]);
+          throw insertError;
+        }
+
+        const elapsedMs = Math.round(performance.now() - startTime);
+        log(`KAYIT BAŞARILI (${elapsedMs} ms): "${title}"`);
+
+        titleInput.value = "";
+        photoInput.value = "";
+        await loadItems();
+      } catch (err) {
+        log(`HATA (kayıt/yükleme): ${err.message || err}`);
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
+    function init() {
+      const isStandalone =
+        window.navigator.standalone === true ||
+        window.matchMedia("(display-mode: standalone)").matches;
+      log(`Mod: ${isStandalone ? "Ana Ekran (PWA)" : "Tarayıcı sekmesi"}`);
+
+      if (!window.supabase || typeof window.supabase.createClient !== "function") {
+        log("HATA: Supabase JS kütüphanesi yüklenemedi. İnternet bağlantısını kontrol et.");
+        return;
+      }
+
+      if (
+        SUPABASE_URL.includes("PROJE_ID") ||
+        SUPABASE_ANON_KEY.includes("BURAYA_")
+      ) {
+        log("UYARI: Önce index.html içindeki SUPABASE_URL ve SUPABASE_ANON_KEY değerlerini doldur.");
+        return;
+      }
+
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: false,
+        },
+      });
+
+      sb.auth.onAuthStateChange((event, session) => {
+        log(`Auth olayı: ${event}`);
+        setAuthenticatedUI(session);
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
