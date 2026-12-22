@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <!-- Auth View -->
@@ -492,21 +492,23 @@
           <input id="editPhotoInput" type="file" accept="image/*" />
         </div>
 
-        <button id="buildWithItemBtn" type="button" class="btn btn-warm" style="width: 100%;">Bu parçayla kombin yap</button>
+        <button id="buildWithItemBtn" type="button" class="btn btn-warm" style="width: 100%;">✦ Bununla Kombinle</button>
 
         <div>
           <label class="field-label" for="editName">Parça adı</label>
           <input id="editName" type="text" maxlength="80" required />
         </div>
 
-        <div class="btn-row" style="align-items: center; justify-content: space-between; background: var(--surface-soft); padding: 10px 12px; border-radius: 12px;">
-          <div>
+        <div class="clean-status-row">
+          <div style="min-width: 0;">
             <div style="font-size: 0.88rem; font-weight: 600;">Durum</div>
-            <div id="editWearMeta" class="muted-note" style="font-size: 0.76rem;"></div>
+            <div id="editWearMeta" class="muted-note" style="font-size: 0.75rem;"></div>
+            <div id="editCleanStatus" class="clean-status-hint">Kirli/temiz değişimi anında kaydedilir</div>
           </div>
-          <label class="toggle-pill" style="background: var(--surface);">
+          <label id="editCleanPill" class="toggle-pill" style="background: var(--surface); border: 1px solid var(--border); flex-shrink: 0;">
             <input id="editIsClean" type="checkbox" />
-            Temiz (hazır)
+            <span id="editCleanLabel">Temiz (hazır)</span>
+            <span id="editCleanSpinner" class="btn-spinner btn-spinner-sm hidden" aria-hidden="true"></span>
           </label>
         </div>
 
@@ -598,8 +600,18 @@
         <h2 id="pngModalTitle" class="modal-title">Kombin Görseli (PNG)</h2>
         <button id="closePngModal" type="button" class="icon-btn" aria-label="Kapat">✕</button>
       </div>
-      <img id="pngPreviewImg" class="png-preview-img" alt="Kolaj panosu PNG önizlemesi" />
-      <p class="muted-note" style="font-size: 0.78rem; text-align: center;">1080×1350 yüksek çözünürlüklü paylaşım kartı</p>
+      <div class="segmented" style="width: 100%;" role="group" aria-label="Paylaşım kartı oranı">
+        <button id="pngRatio45Btn" type="button" class="seg-btn active">4:5 Gönderi</button>
+        <button id="pngRatio916Btn" type="button" class="seg-btn">9:16 Story</button>
+      </div>
+      <div id="pngPreviewWrap" class="png-preview-wrap ratio-45">
+        <div id="pngPreviewSkeleton" class="png-preview-skeleton skeleton hidden">
+          <span class="btn-spinner"></span>
+          <span>Kart hazırlanıyor…</span>
+        </div>
+        <img id="pngPreviewImg" class="png-preview-img" alt="Kolaj panosu PNG önizlemesi" />
+      </div>
+      <p id="pngMetaText" class="muted-note" style="font-size: 0.78rem; text-align: center;">1080×1350 · WhatsApp &amp; Instagram uyumlu moda panosu</p>
       <div class="btn-row">
         <button id="pngShareBtn" type="button" class="btn btn-primary hidden" style="flex: 1;">Paylaş</button>
         <button id="pngDownloadBtn" type="button" class="btn btn-sage" style="flex: 1;">PNG İndir</button>
@@ -709,9 +721,17 @@
     </div>
   </div>
 
-  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <div class="toast-content">
+      <span id="toastMsg" class="toast-msg"></span>
+      <button id="toastActionBtn" type="button" class="toast-action hidden"></button>
+    </div>
+    <div id="toastProgressWrap" class="toast-progress-wrap hidden" aria-hidden="true">
+      <div id="toastProgressBar" class="toast-progress-bar"></div>
+    </div>
+  </div>
 
-  <script src="algorithm.js?v=1" defer></script>
-  <script src="app.js?v=1" defer></script>
+  <script src="algorithm.js?v=2" defer></script>
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>
