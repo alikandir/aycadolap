@@ -1666,6 +1666,41 @@
    text-overflow: ellipsis;
    white-space: nowrap;
  }
+ /* Hava durumu kartı içi taşma düzeltmesi */
+    .weather-card {
+      grid-template-columns: minmax(0, 1fr);
+      overflow: hidden;
+    }
+
+    .weather-card > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .weather-top {
+      flex-wrap: wrap;
+    }
+
+    .weather-main {
+      flex: 1 1 180px;
+      min-width: 0;
+    }
+
+    .weather-title {
+      white-space: normal;
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    .weather-sub {
+      overflow-wrap: break-word;
+    }
+
+    #weatherApplyBtn {
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
