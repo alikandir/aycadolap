@@ -238,6 +238,40 @@ function drawRoundedRectPath(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+async function pasteClothingImage(event) {
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  try {
+    const items = await navigator.clipboard.read();
+    for (const item of items) {
+      const imageType = item.types.includes('image/png')
+        ? 'image/png'
+        : item.types.includes('image/webp')
+          ? 'image/webp'
+          : item.types.find(t => t.startsWith('image/'));
+
+      if (imageType) {
+        const blob = await item.getType(imageType);
+        const ext = imageType.split('/')[1] || 'png';
+        const file = new File([blob], `pano-kiyafet.${ext}`, { type: imageType });
+
+        const input = document.getElementById('addPhotoInput');
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        input.files = dt.files;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        return;
+      }
+    }
+    alert('Panoda bir görsel bulunamadı.');
+  } catch (err) {
+    alert('Pano okunamadı veya izin verilmedi.');
+  }
+}
+
 // =========================================================================
 // PWA DYNAMIC ICON & MANIFEST GENERATOR
 // =========================================================================

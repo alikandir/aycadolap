@@ -216,13 +216,29 @@
         <div>
           <p class="section-label">1. Fotoğraf</p>
           <div class="photo-picker" id="addPhotoZone">
-            <img id="addPhotoPreview" class="preview-img hidden" alt="Seçilen kıyafet önizlemesi" />
-            <div id="addPhotoPlaceholder">
-              <div style="font-weight: 600; margin-bottom: 4px;">Fotoğraf seç veya çek</div>
-              <div class="muted-note">Şeffaf arka planlı WebP/PNG görseller otomatik korunur</div>
-            </div>
-            <input id="addPhotoInput" type="file" accept="image/*" required />
-          </div>
+  <button
+    type="button"
+    id="pastePhotoBtn"
+    class="paste-corner-btn"
+    onclick="pasteClothingImage(event)"
+    title="Panodan yapıştır"
+    aria-label="Panodan yapıştır"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+      <path d="M12 10v6"></path>
+      <path d="m9.5 13.5 2.5 2.5 2.5-2.5"></path>
+    </svg>
+    </button>
+
+    <img id="addPhotoPreview" class="preview-img hidden" alt="Seçilen kıyafet önizlemesi" />
+    <div id="addPhotoPlaceholder">
+      <div style="font-weight: 600; margin-bottom: 4px;">Fotoğraf seç veya çek</div>
+      <div class="muted-note">Şeffaf arka planlı WebP/PNG görseller otomatik korunur</div>
+    </div>
+    <input id="addPhotoInput" type="file" accept="image/*" required />
+  </div>
           <div id="addCompressInfo" class="compress-badge"></div>
 
           <button id="bgRemoveBtn" type="button" class="btn btn-secondary hidden" style="width: 100%; margin-top: 8px;">
